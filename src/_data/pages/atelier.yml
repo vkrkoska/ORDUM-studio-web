@@ -12,28 +12,28 @@ principles:
   - num: "01"
     title: { sk: "Kontext a každodennosť", en: "Context and everyday life" }
     body:
-      sk: "Architektúra nevzniká izolovane. Čítame miesto — jeho históriu, urbanistické väzby, mierku, sociálne vzťahy aj každodennosť. Zaujíma nás nielen samotná budova, ale aj to, čo sa deje medzi ňou a mestom. Architektúra je súčasťou života miesta, nie samostatným artefaktom."
-      en: "Architecture does not arise in isolation. We read the place — its history, urban connections, scale, social relationships and everyday life. We are interested not only in the building itself but in what happens between it and the city. Architecture is part of the life of a place, not a standalone artefact."
+      sk: "Žiadna práca nevzniká izolovane. Čítame kontext — miesto a jeho históriu, ľudí, ktorí s výsledkom budú žiť, aj značku či príbeh, ktorý za ním stojí. Zaujíma nás nielen samotný výsledok, ale aj to, ako zapadne do každodennosti."
+      en: "No piece of work arises in isolation. We read the context — the place and its history, the people who will live with the result, the brand or story behind it. We care not only about the result itself but about how it fits into everyday life."
   - num: "02"
     title: { sk: "Transformácia a vrstvenie", en: "Transformation and layering" }
     body:
-      sk: "Existujúcu štruktúru nevnímame ako prekážku, ale ako zdroj. Zachovávame hodnotné, prehodnocujeme nefunkčné, dopĺňame chýbajúce a vytvárame nové. Mesto a architektúra sú vrstvy času, funkcií, materiálov a udalostí. Nový zásah preto nevnímame ako začiatok od nuly, ale ako ďalšiu vrstvu v kontinuálnom vývoji miesta."
-      en: "We see an existing structure not as an obstacle but as a resource. We preserve what has value, reconsider what no longer works, add what is missing, and create what is new. The city and its architecture are layers of time, function, material and event. A new intervention is therefore not a start from zero, but another layer in the continuous evolution of a place."
+      sk: "Jestvujúcu štruktúru, podklad či značku nevnímame ako prekážku, ale ako zdroj. Zachovávame hodnotné, prehodnocujeme nefunkčné, dopĺňame chýbajúce a vytvárame nové. Nová práca nie je začiatkom od nuly, ale ďalšou vrstvou v nepretržitom vývoji miesta, projektu alebo značky."
+      en: "We see an existing structure, source material or brand not as an obstacle but as a resource. We preserve what has value, reconsider what no longer works, add what is missing and create what is new. New work is not a start from zero, but another layer in the continuous evolution of a place, a project or a brand."
   - num: "03"
     title: { sk: "Jasný rád, otvorený systém", en: "Clear order, open system" }
     body:
-      sk: "Hľadáme systém, modul alebo pravidlo, ktoré dá projektu vnútornú logiku. Nemá však byť rigidný — dobrý systém umožňuje variabilitu, prispôsobenie aj nepredvídané situácie. Rád chápeme ako nástroj, nie ako dogmu."
-      en: "We look for a system, module or rule that gives a project its inner logic. It should not, however, be rigid — a good system allows for variability, adaptation and unforeseen situations. We treat order as a tool, not a dogma."
+      sk: "Hľadáme systém, modul alebo pravidlo, ktoré dá práci vnútornú logiku — v pôdoryse, v sekvencii fotografií, v mriežke dizajnu či v štruktúre webu. Nemá však byť rigidný: dobrý systém umožňuje variabilitu, prispôsobenie aj nepredvídané situácie. Rád chápeme ako nástroj, nie ako dogmu."
+      en: "We look for a system, module or rule that gives the work its inner logic — in a floor plan, a sequence of photographs, a design grid or the structure of a website. It should not, however, be rigid: a good system allows for variability, adaptation and unforeseen situations. We treat order as a tool, not a dogma."
   - num: "04"
-    title: { sk: "Priestor pred gestom", en: "Space before gesture" }
+    title: { sk: "Podstata pred gestom", en: "Substance before gesture" }
     body:
-      sk: "Forma je dôsledkom premysleného konceptu, nie cieľom sama o sebe. Prednosť majú mierka, proporcia, materiál, svetlo, konštrukcia, priestorové vzťahy a spôsob používania. Menej nás zaujíma efektné gesto, viac kvalita priestoru a jeho schopnosť vytvárať atmosféru."
-      en: "Form follows from a considered concept, not an end in itself. Priority goes to scale, proportion, material, light, structure, spatial relationships and use. We care less about a striking gesture, more about the quality of space and its ability to create atmosphere."
+      sk: "Forma je dôsledkom premysleného konceptu, nie cieľom sama o sebe. Prednosť majú mierka, proporcia, materiál, svetlo, kompozícia a spôsob používania. Menej nás zaujíma efektné gesto, viac kvalita výsledku a jeho schopnosť vytvoriť atmosféru."
+      en: "Form follows from a considered concept, not an end in itself. Priority goes to scale, proportion, material, light, composition and use. We care less about a striking gesture, more about the quality of the result and its ability to create atmosphere."
   - num: "05"
-    title: { sk: "Dlhý život architektúry", en: "A long life for architecture" }
+    title: { sk: "Dlhý život práce", en: "A long life for the work" }
     body:
-      sk: "Dobrá architektúra nemusí dokonale fungovať iba pre jeden scenár. Mala by byť schopná absorbovať zmenu — zmenu funkcie, spôsobu používania aj potrieb spoločnosti. Robustnosť, flexibilita a možnosť budúcej transformácie predlžujú život architektúry a znižujú potrebu začínať odznova."
-      en: "Good architecture need not work perfectly for only one scenario. It should be able to absorb change — of function, of use, and of society's needs. Robustness, flexibility and the possibility of future transformation extend the life of architecture and reduce the need to start over."
+      sk: "Dobrá práca nemusí dokonale fungovať iba pre jeden scenár. Mala by zniesť zmenu — funkcie, používania aj potrieb. Robustnosť, flexibilita a možnosť ďalšej úpravy predlžujú život architektúry, značky či webu a znižujú potrebu začínať odznova."
+      en: "Good work need not function perfectly for only one scenario. It should be able to absorb change — of function, of use and of needs. Robustness, flexibility and the possibility of later adaptation extend the life of a building, a brand or a website and reduce the need to start over."
 facts:
   - k: { sk: "Založené", en: "Founded" }
     v: { sk: "2026", en: "2026" }

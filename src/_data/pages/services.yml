@@ -3,21 +3,23 @@ title:
   en: "What we do"
 items:
   - title:
-      sk: "Foto a video"
-      en: "Photo and video"
+      sk: "Architektonický návrh"
+      en: "Architectural design"
     text:
-      sk: "Fotografie a krátke videá budov, interiérov a realizácií — pre architektov, developerov, ubytovateľov a realitných maklérov."
-      en: "Photographs and short films of buildings, interiors and completed projects — for architects, developers, hosts and estate agents."
+      sk: "Architektonické štúdie a návrhy budov, interiérov a zásahov do existujúcich stavieb. Pri stavbách, ktoré vyžadujú autorizovaného architekta, spolupracujeme s autorizovanými partnermi."
+      en: "Architectural studies and designs for buildings, interiors and interventions in existing structures. Where a project requires an authorised architect, we work with authorised partners."
     status:
       sk: ""
       en: ""
-    link:
-      label:
-        sk: "ukážky fotografií →"
-        en: "photo samples →"
-      url:
-        sk: "/viktor-krkoska.html#foto"
-        en: "/en/viktor-krkoska.html#foto"
+  - title:
+      sk: "Vizualizácie"
+      en: "Visualisations"
+    text:
+      sk: "Vizualizácie a prezentačné podklady návrhov — aby bolo vidieť, ako bude zámer vyzerať, ešte než sa postaví."
+      en: "Visualisations and presentation material for designs — so you can see how a scheme will look before it is built."
+    status:
+      sk: ""
+      en: ""
   - title:
       sk: "Overovacie štúdie investičného zámeru"
       en: "Feasibility studies for investment projects"
@@ -36,6 +38,22 @@ items:
     status:
       sk: "pripravujeme"
       en: "in preparation"
+  - title:
+      sk: "Foto a video"
+      en: "Photo and video"
+    text:
+      sk: "Fotografie a krátke videá budov, interiérov a realizácií — pre architektov, developerov, ubytovateľov a realitných maklérov."
+      en: "Photographs and short films of buildings, interiors and completed projects — for architects, developers, hosts and estate agents."
+    status:
+      sk: ""
+      en: ""
+    link:
+      label:
+        sk: "ukážky fotografií →"
+        en: "photo samples →"
+      url:
+        sk: "/viktor-krkoska.html#foto"
+        en: "/en/viktor-krkoska.html#foto"
   - title:
       sk: "Grafika a web"
       en: "Graphics and web"
