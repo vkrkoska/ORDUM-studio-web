@@ -1,10 +1,10 @@
 intro:
   sk:
-    - '<b>ORDUM studio</b> je kreatívne štúdio z Bratislavy. Architektúra, foto a video, štúdie, grafika aj web — každú prácu stavíme na dvoch princípoch: poriadku a vrstvách.'
-    - 'Názov spája <em>ORD</em> z <em>ordo</em> (poriadok, usporiadanie) a <em>UM</em> zo <em>stratum</em> (vrstva, čítanie v čase). Poriadok dáva práci logiku a čitateľnú štruktúru. Vrstvy znamenajú, že nikdy nezačíname od nuly: čítame, čo už existuje (miesto, kontext, podklady), a pridávame ďalšiu vrstvu. Medzi jestvujúcim a novým tak vzniká dialóg: nové neprekrýva, ale nadväzuje.'
+    - '<b>ORDUM studio</b> — kreatívne štúdio, v ktorom sa jestvujúce stretáva s novým.'
+    - 'Architektúra, foto a video, štúdie, grafika aj web. Všetko, čo robíme, stojí na poriadku (<em>ordo</em>) a vrstvách (<em>stratum</em>). Z nich vzniká názov ORDUM aj náš prístup: nič neprekrývame, vedieme dialóg.'
   en:
-    - '<b>ORDUM studio</b> is a creative studio from Bratislava. Architecture, photo and video, studies, graphics and web — we build every piece of work on two principles: order and layers.'
-    - 'The name joins <em>ORD</em> from <em>ordo</em> (order, arrangement) and <em>UM</em> from <em>stratum</em> (layer, reading through time). Order gives the work logic and a legible structure. Layers mean we never start from zero: we read what already exists (place, context, material we are given) and add another layer. A dialogue arises between the existing and the new: the new does not cover over, it continues.'
+    - '<b>ORDUM studio</b> — a creative studio where the existing meets the new.'
+    - 'Architecture, photo and video, studies, graphics and web. Everything we do rests on order (<em>ordo</em>) and layers (<em>stratum</em>). From them come both the name ORDUM and our approach: we cover nothing over — we start a dialogue.'
 flow:
   sk: ["kontext", "koncept", "transformácia", "poriadok"]
   en: ["context", "concept", "transformation", "order"]
