@@ -280,12 +280,39 @@ collections:
                     fields:
                       - { label: Slovensky, name: sk, widget: string, required: false }
                       - { label: Anglicky, name: en, widget: string, required: false }
+              - label: "Kód služby (nemeniť — používa sa v odkaze ?sluzba= a vo formulári)"
+                name: type
+                widget: string
+              - label: "Panel: Čo dostanete (alebo Čo bude obsahom)"
+                name: get
+                widget: object
+                fields:
+                  - { label: Slovensky, name: sk, widget: list, field: { label: Bod, name: item, widget: string } }
+                  - { label: Anglicky, name: en, widget: list, field: { label: Item, name: item, widget: string } }
+              - label: "Panel: Ako to prebieha (voliteľné)"
+                name: steps
+                widget: object
+                required: false
+                fields:
+                  - { label: Slovensky, name: sk, widget: list, required: false, field: { label: Krok, name: item, widget: string } }
+                  - { label: Anglicky, name: en, widget: list, required: false, field: { label: Step, name: item, widget: string } }
           - label: Výzva pod službami
             name: cta
             widget: object
             fields:
               - { label: Slovensky, name: sk, widget: text }
               - { label: Anglicky, name: en, widget: text }
+          - label: Texty bočného panelu
+            name: panel
+            widget: object
+            fields:
+              - { label: "Nadpis: Čo dostanete", name: getLabel, widget: object, fields: [{ label: Slovensky, name: sk, widget: string }, { label: Anglicky, name: en, widget: string }] }
+              - { label: "Nadpis: Čo bude obsahom (pripravované)", name: soonLabel, widget: object, fields: [{ label: Slovensky, name: sk, widget: string }, { label: Anglicky, name: en, widget: string }] }
+              - { label: "Nadpis: Ako to prebieha", name: stepsLabel, widget: object, fields: [{ label: Slovensky, name: sk, widget: string }, { label: Anglicky, name: en, widget: string }] }
+              - { label: "Poznámka pri tlačidle", name: note, widget: object, fields: [{ label: Slovensky, name: sk, widget: string }, { label: Anglicky, name: en, widget: string }] }
+              - { label: "Tlačidlo: Mám záujem", name: cta, widget: object, fields: [{ label: Slovensky, name: sk, widget: string }, { label: Anglicky, name: en, widget: string }] }
+              - { label: "Tlačidlo: Dať vedieť o spustení", name: ctaSoon, widget: object, fields: [{ label: Slovensky, name: sk, widget: string }, { label: Anglicky, name: en, widget: string }] }
+              - { label: "Odkaz v riadku: čo dostanete →", name: more, widget: object, fields: [{ label: Slovensky, name: sk, widget: string }, { label: Anglicky, name: en, widget: string }] }
       - name: atelier
         label: Štúdio (o nás)
         file: src/_data/pages/atelier.yml
