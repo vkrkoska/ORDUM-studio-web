@@ -14,3 +14,6 @@ body:
     - "We do not pass data to third parties other than our accountant and our e-mail and web-hosting providers."
     - "You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with the Office for Personal Data Protection of the Slovak Republic."
     - "Contact: {email}."
+processor:
+  sk: "Správy z kontaktného formulára nám sprostredkúva poskytovateľ Web3Forms (web3forms.com), ktorý ich odošle na náš e-mail."
+  en: "Messages from the contact form are relayed to us by the provider Web3Forms (web3forms.com), which forwards them to our e-mail."

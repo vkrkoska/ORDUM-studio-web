@@ -236,17 +236,41 @@ if(contactForm && contactDialog){
     const label = submitBtn.textContent;
     submitBtn.textContent = d.sending;
     try {
-      const body = new URLSearchParams(new FormData(contactForm)).toString();
+      // honeypot filled in = a bot; pretend success and send nothing
+      if(contactForm.elements['bot-field'].value){ throw 'bot'; }
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 15000);
-      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, signal: ctrl.signal });
+      const data = new FormData(contactForm);
+      // 1) Netlify Forms keeps a copy of every message in the Netlify dashboard
+      const viaNetlify = fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString(), signal: ctrl.signal })
+        .then(r => r.ok);
+      // 2) Web3Forms (when a key is configured) delivers the message to the studio e-mail
+      const viaMail = d.w3k
+        ? fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              access_key: d.w3k,
+              subject: d.subject + ' — ' + document.getElementById('f-type').selectedOptions[0].textContent,
+              from_name: 'ordum.sk',
+              name: data.get('name'),
+              email: data.get('email'),
+              type: document.getElementById('f-type').selectedOptions[0].textContent,
+              message: data.get('message'),
+              lang: data.get('lang'),
+            }),
+            signal: ctrl.signal,
+          }).then(r => r.ok ? r.json().then(j => j.success === true) : false)
+        : Promise.resolve(false);
+      const results = await Promise.allSettled([viaNetlify, viaMail]);
       clearTimeout(timer);
-      if(!res.ok) throw new Error('HTTP ' + res.status);
+      if(!results.some(r => r.status === 'fulfilled' && r.value === true)) throw new Error('send failed');
       sent = true;
       contactForm.hidden = true;
       successEl.hidden = false;
       successEl.focus();
     } catch(err){
+      if(err === 'bot'){ sent = true; contactForm.hidden = true; successEl.hidden = false; successEl.focus(); return; }
       statusEl.classList.add('err');
       statusEl.textContent = d.errSend + ' ' + d.mail + '.';
       submitBtn.disabled = false;

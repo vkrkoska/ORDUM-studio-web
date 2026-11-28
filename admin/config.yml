@@ -193,6 +193,7 @@ collections:
           - { label: "Telefón (zobrazenie)", name: phone, widget: string, hint: "Napr. „+421 911 441 223“." }
           - { label: "Telefón (pre odkaz tel:)", name: phone_href, widget: string, hint: "Rovnaké číslo bez medzier, napr. „+421911441223“." }
           - { label: Instagram odkaz, name: instagram_url, widget: string }
+          - { label: "Web3Forms prístupový kľúč (e-mailové upozornenia z formulára)", name: web3forms_key, widget: string, required: false, hint: "Kľúč z web3forms.com pre e-mail, na ktorý majú chodiť správy z kontaktného formulára. Ak je prázdny, správy sa ukladajú len v Netlify (Forms)." }
           - { label: Obchodné meno, name: company, widget: string, hint: "Napr. „ORDUM studio s. r. o.“ — presne ako v obchodnom registri." }
           - { label: Sídlo, name: seat, widget: string, hint: "Ulica a číslo, PSČ, mesto." }
           - { label: IČO, name: ico, widget: string }
@@ -220,6 +221,13 @@ collections:
             fields:
               - { label: Slovensky, name: sk, widget: list, field: { label: Odsek, name: paragraph, widget: text } }
               - { label: Anglicky, name: en, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+          - label: "Veta o sprostredkovateľovi formulára (zobrazí sa, keď je zadaný Web3Forms kľúč)"
+            name: processor
+            widget: object
+            required: false
+            fields:
+              - { label: Slovensky, name: sk, widget: text, required: false }
+              - { label: Anglicky, name: en, widget: text, required: false }
       - name: services
         label: "Služby (úvodná stránka)"
         file: src/_data/pages/services.yml
