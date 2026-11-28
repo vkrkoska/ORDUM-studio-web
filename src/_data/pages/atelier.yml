@@ -1,10 +1,10 @@
 intro:
   sk:
-    - '<b>ORDUM studio</b> je architektonický ateliér, ktorý sa zaoberá navrhovaním, ktoré stavia na existujúcom — na mieste, jeho histórii a materiáli — namiesto toho, aby ho prekrylo.'
-    - 'Meno spája latinské <em>ordo</em>, poriadok, so segmentom odkazujúcim na <em>stratum</em>, vrstvu. Každý zásah do priestoru chápeme ako ďalšiu vrstvu v čase miesta, nie ako jeho vymazanie.'
+    - '<b>ORDUM studio</b> je kreatívne štúdio z Bratislavy. Architektúra, foto a video, štúdie, grafika aj web — každú prácu stavíme na dvoch princípoch: poriadku a vrstvách.'
+    - 'Názov spája <em>ORD</em> z latinského <em>ordo</em>, poriadok, usporiadanie, s <em>UM</em> zo <em>stratum</em>, vrstva, čítanie v čase. Poriadok dáva práci jasnú logiku a čitateľnú štruktúru. Vrstvy znamenajú, že nikdy nezačíname od nuly: čítame, čo už existuje — miesto, kontext, podklady — a pridávame ďalšiu vrstvu namiesto toho, aby sme to prekryli.'
   en:
-    - '<b>ORDUM studio</b> is an architecture practice concerned with design that builds on what already exists — the place, its history and material — rather than covering it over.'
-    - 'The name joins the Latin <em>ordo</em>, order, with a segment referencing <em>stratum</em>, layer. We understand every intervention in space as another layer in the time of a place, not as its erasure.'
+    - '<b>ORDUM studio</b> is a creative studio from Bratislava. Architecture, photo and video, studies, graphics and web — we build every piece of work on two principles: order and layers.'
+    - 'The name joins <em>ORD</em> from the Latin <em>ordo</em>, order, arrangement, with <em>UM</em> from <em>stratum</em>, layer, reading through time. Order gives the work a clear logic and a legible structure. Layers mean we never start from zero: we read what already exists — the place, the context, the material we are given — and add another layer rather than covering it over.'
 flow:
   sk: ["kontext", "koncept", "transformácia", "poriadok"]
   en: ["context", "concept", "transformation", "order"]

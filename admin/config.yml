@@ -287,7 +287,7 @@ collections:
               - { label: Slovensky, name: sk, widget: text }
               - { label: Anglicky, name: en, widget: text }
       - name: atelier
-        label: Ateliér
+        label: Štúdio (o nás)
         file: src/_data/pages/atelier.yml
         fields:
           - label: Úvodné odseky
