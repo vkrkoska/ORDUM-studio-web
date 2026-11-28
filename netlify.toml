@@ -9,6 +9,27 @@
 [build.processing.html]
   pretty_urls = true
 
+# the studio page used to live at /atelier
+[[redirects]]
+  from = "/atelier"
+  to = "/studio"
+  status = 301
+
+[[redirects]]
+  from = "/atelier.html"
+  to = "/studio"
+  status = 301
+
+[[redirects]]
+  from = "/en/atelier"
+  to = "/en/studio"
+  status = 301
+
+[[redirects]]
+  from = "/en/atelier.html"
+  to = "/en/studio"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
