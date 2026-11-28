@@ -36,6 +36,15 @@ items:
     status:
       sk: "pripravujeme"
       en: "in preparation"
+  - title:
+      sk: "Grafika a web"
+      en: "Graphics and web"
+    text:
+      sk: "Grafické práce a vizuálna identita. Webové stránky pripravujeme."
+      en: "Graphic design and visual identity. Websites are in preparation."
+    status:
+      sk: ""
+      en: ""
 cta:
   sk: "Máte zámer? Napíšte nám pár viet o mieste a o tom, čo potrebujete."
   en: "Have a project in mind? Send us a few lines about the place and what you need."
