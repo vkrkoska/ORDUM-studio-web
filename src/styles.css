@@ -25,6 +25,7 @@
   --hair: var(--hairline);
   --tint: rgba(0,17,255,0.15);    /* active nav/filter pill fill — measured 15% accent opacity */
   --accent:#0011ff;
+  --ease:cubic-bezier(.2,.8,.2,1);   /* shared easing for dialogs, panels and reveals */
 
   /* type scale — each step is a straight vw-scale of a PDF pt size, capped at that exact px */
   --fs-2xs: clamp(11px, 0.7813vw, 20px);        /* Inter Light 20pt — nav, filters, meta, footer, captions */
@@ -188,7 +189,10 @@ html:has(dialog[open]){overflow:hidden;}
   margin:auto; padding:0; border:1px solid var(--hairline); background:var(--paper); color:var(--ink);
   width:min(92vw,620px); max-height:92dvh; overflow:auto;
 }
-.contact-dialog::backdrop{background:rgba(255,255,255,0.9);}
+.contact-dialog{opacity:0; transform:translateY(14px); transition:opacity .26s var(--ease), transform .34s var(--ease);}
+.contact-dialog.is-open{opacity:1; transform:none;}
+.contact-dialog::backdrop{background:rgba(255,255,255,0); transition:background .26s var(--ease);}
+.contact-dialog.is-open::backdrop{background:rgba(255,255,255,0.9);}
 .dialog-inner{padding:clamp(22px,4vw,40px);}
 .dialog-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:26px;}
 .dialog-head h2{font-family:'Inter',sans-serif; font-weight:700; font-size:var(--fs-lg); letter-spacing:-0.01em;}
@@ -226,6 +230,36 @@ html:has(dialog[open]){overflow:hidden;}
 .form-success{padding:8px 0 24px;}
 .form-success h2{font-family:'Inter',sans-serif; font-weight:700; font-size:var(--fs-lg); letter-spacing:-0.01em; margin-bottom:10px;}
 .form-success:focus{outline:none;}
+/* enquiry type as chips, with follow-up questions that slide open under them */
+.contact-form fieldset.field{border:0; padding:0; margin:0 0 26px; min-width:0;}
+.contact-form legend{display:block; padding:0; font-family:'Inter',sans-serif; font-weight:300; font-size:var(--fs-2xs); color:var(--grey); margin-bottom:8px;}
+.chips{display:flex; flex-wrap:wrap; gap:8px;}
+.contact-form label.chip{position:relative; display:block; margin:0; cursor:pointer;}
+.contact-form .chip input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; border:0; padding:0;}
+.chip span{display:block; border:1px solid var(--hairline); border-radius:3px; padding:0.45em 0.9em; font-family:'Inter',sans-serif; font-weight:300; font-size:var(--fs-2xs); color:var(--ink); line-height:1.3; transition:background .2s, color .2s, border-color .2s, transform .2s var(--ease);}
+.chip:hover span{border-color:var(--ink);}
+.chip input:checked + span{background:var(--accent); border-color:var(--accent); color:var(--paper);}
+.chip input:focus-visible + span{outline:2px solid var(--accent); outline-offset:2px;}
+.chip input:active + span{transform:scale(.96);}
+.contact-form fieldset[aria-invalid=true] .chip span{border-color:var(--accent);}
+.contact-form fieldset[aria-invalid=true]{padding-bottom:0;}
+.extras{display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s var(--ease);}
+.extras.open{grid-template-rows:1fr;}
+.extras-in{overflow:hidden; min-height:0;}
+.extras-set:not([hidden]){animation:ordumRise .45s var(--ease) backwards;}
+.extras .field:last-child{margin-bottom:26px;}
+@keyframes ordumRise{from{opacity:0; transform:translateY(8px);}}
+
+/* confirmation: the ring and the tick draw themselves once */
+.done-mark{width:clamp(44px,4vw,64px); height:auto; display:block; margin-bottom:16px;}
+.done-mark circle{fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:176; stroke-dashoffset:176; animation:ordumDash .7s var(--ease) forwards;}
+.done-mark path{fill:none; stroke:var(--accent); stroke-width:2.5; stroke-linecap:square; stroke-dasharray:40; stroke-dashoffset:40; animation:ordumDash .45s var(--ease) .55s forwards;}
+@keyframes ordumDash{to{stroke-dashoffset:0;}}
+
+/* TOAST — short confirmation at the bottom of the screen */
+.toast{position:fixed; left:50%; bottom:max(20px, env(safe-area-inset-bottom)); translate:-50% 16px; z-index:300; background:var(--ink); color:var(--paper); font-family:'Inter',sans-serif; font-weight:300; font-size:var(--fs-2xs); padding:0.7em 1.2em; border-radius:3px; opacity:0; pointer-events:none; transition:opacity .25s, translate .4s var(--ease); max-width:calc(100% - 32px);}
+.toast.show{opacity:1; translate:-50% 0;}
+
 .thanks-title{font-family:'Inter',sans-serif; font-weight:700; font-size:var(--fs-lg); letter-spacing:-0.01em; margin-bottom:12px;}
 
 footer{
@@ -635,4 +669,11 @@ main:focus{outline:none;}
 /* iOS Safari zooms into inputs smaller than 16px — keep form fields at 16px on phones */
 @media (max-width:640px){
   .contact-form input[type=text], .contact-form input[type=email], .contact-form select, .contact-form textarea{font-size:16px;}
+}
+
+
+/* respect the system "reduce motion" setting everywhere */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important;}
 }

@@ -9,6 +9,40 @@ const STR = {
   en: { close: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out', prevImg: 'Previous image', nextImg: 'Next image', viewer: 'Image viewer' },
 }[LANG];
 
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Shared dialog behaviour: a class (.is-open) drives the enter/leave transition; Esc and a click
+// on the backdrop close it; focus goes back to whatever opened it.
+function openDialog(d, opener){
+  if(d.open) return;
+  d._opener = opener || document.activeElement;
+  d.showModal();
+  requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('is-open')));
+}
+function closeDialog(d){
+  if(!d.open) return;
+  d.classList.remove('is-open');
+  const fin = () => { if(d.open) d.close(); if(d._opener && d._opener.focus) d._opener.focus({preventScroll:true}); };
+  REDUCED ? fin() : setTimeout(fin, 270);
+}
+document.querySelectorAll('dialog').forEach(d => {
+  d.addEventListener('cancel', (e) => { e.preventDefault(); closeDialog(d); });
+  d.addEventListener('click', (e) => {
+    if(e.target === d || e.target.closest('[data-close-dialog]')) closeDialog(d);
+  });
+});
+
+// small confirmation message at the bottom of the screen
+let toastTimer;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
 // measure the real header/footer height instead of guessing it in CSS — keeps the scroll
 // track (and its start/end thumb) flush with zero gap against both, at any viewport size
 const headerEl = document.querySelector('header');
@@ -227,42 +261,96 @@ if(lbLinks.length){
 }
 
 
-// CONTACT FORM — validates in the page (accessible inline errors), posts to Netlify Forms with fetch,
-// shows a confirmation without reloading. Without JS the form still posts normally and Netlify
-// redirects to the thank-you page.
+// CONTACT FORM — one pop-up on every page. Validates in the page (accessible inline errors), shows
+// follow-up questions that fit the chosen enquiry type, keeps an unsent draft for the session, posts
+// to Netlify Forms (copy in the dashboard) and Web3Forms (e-mail) and confirms without reloading.
 const contactForm = document.getElementById('contactForm');
 const contactDialog = document.getElementById('contactDialog');
 if(contactForm && contactDialog){
   let sent = false;
-  const openContact = () => { if(!contactDialog.open) contactDialog.showModal(); };
-  document.querySelectorAll('[data-open-contact]').forEach(b => b.addEventListener('click', openContact));
-  document.querySelectorAll('[data-close-contact]').forEach(b => b.addEventListener('click', () => contactDialog.close()));
-  // a click on the dimmed backdrop (outside the white panel) closes the pop-up
-  contactDialog.addEventListener('click', (e) => { if(e.target === contactDialog) contactDialog.close(); });
-  // after a successful send, the next opening starts with a fresh form
-  contactDialog.addEventListener('close', () => {
-    if(!sent) return;
-    sent = false;
-    contactForm.reset();
-    contactForm.hidden = false;
-    document.getElementById('formSuccess').hidden = true;
-    submitBtn.disabled = false;
-    submitBtn.textContent = submitLabel;
-  });
-  // /kontakt#sprava (e.g. the button in the home services section) opens the pop-up straight away
-  if(location.hash === '#sprava') openContact();
-
   const d = contactForm.dataset;
   const statusEl = document.getElementById('f-status');
   const submitBtn = document.getElementById('f-submit');
   const submitLabel = submitBtn.textContent;
   const successEl = document.getElementById('formSuccess');
+  const typeRadios = Array.from(contactForm.querySelectorAll('input[name="type"]'));
+  const extrasEl = document.getElementById('extras');
+  const extraSets = Array.from(extrasEl.querySelectorAll('.extras-set'));
+  const DRAFT_KEY = 'ordum-contact-draft';
+
+  const typeValue = () => (typeRadios.find(r => r.checked) || {}).value || '';
+  const typeLabel = () => { const r = typeRadios.find(x => x.checked); return r ? r.nextElementSibling.textContent : ''; };
+
+  // follow-up questions for the chosen type slide open; types without any collapse the area
+  let collapseTimer;
+  function syncExtras(){
+    const active = extraSets.find(set => set.dataset.for === typeValue());
+    extraSets.forEach(set => set.querySelectorAll('input').forEach(i => { i.disabled = set !== active; }));
+    clearTimeout(collapseTimer);
+    if(active){
+      extraSets.forEach(set => { set.hidden = set !== active; });
+      extrasEl.classList.add('open');
+    } else {
+      extrasEl.classList.remove('open');
+      collapseTimer = setTimeout(() => extraSets.forEach(set => { set.hidden = true; }), REDUCED ? 0 : 450);
+    }
+  }
+  typeRadios.forEach(r => r.addEventListener('change', () => { syncExtras(); saveDraft(); }));
+
+  // unsent text is kept in this browser tab only (sessionStorage), never sent anywhere
+  function saveDraft(){
+    try {
+      const data = { type: typeValue(), v: {} };
+      contactForm.querySelectorAll('input[type=text], input[type=email], textarea').forEach(el => {
+        if(el.name && el.name !== 'bot-field' && el.value) data.v[el.name] = el.value;
+      });
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    } catch(e){}
+  }
+  function restoreDraft(){
+    try {
+      const data = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+      if(!data) return;
+      Object.keys(data.v || {}).forEach(k => { const el = contactForm.elements[k]; if(el && 'value' in el) el.value = data.v[k]; });
+      const r = typeRadios.find(x => x.value === data.type);
+      if(r) r.checked = true;
+    } catch(e){}
+  }
+  function clearDraft(){ try { sessionStorage.removeItem(DRAFT_KEY); } catch(e){} }
+  contactForm.addEventListener('input', saveDraft);
+
+  function openContact(opener, type){
+    if(contactDialog.open) return;
+    restoreDraft();
+    if(type){ const r = typeRadios.find(x => x.value === type); if(r) r.checked = true; }
+    syncExtras();
+    openDialog(contactDialog, opener);
+  }
+  window.openContact = openContact;
+  document.querySelectorAll('[data-open-contact]').forEach(b => b.addEventListener('click', (e) => {
+    e.preventDefault();
+    openContact(b, b.dataset.type);
+  }));
+  // after a successful send, the next opening starts with a fresh form
+  contactDialog.addEventListener('close', () => {
+    if(!sent) return;
+    sent = false;
+    contactForm.reset();
+    syncExtras();
+    contactForm.hidden = false;
+    successEl.hidden = true;
+    submitBtn.disabled = false;
+    submitBtn.textContent = submitLabel;
+  });
+  // /kontakt#sprava (e.g. the button in the home services section) opens the pop-up straight away
+  if(location.hash === '#sprava') openContact(null);
+
   const fields = [
-    { id: 'f-name',    check: (el) => el.value.trim() !== '',                       msg: d.errRequired },
-    { id: 'f-email',   check: (el) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()), msg: d.errEmail },
-    { id: 'f-type',    check: (el) => el.value !== '',                              msg: d.errType },
-    { id: 'f-message', check: (el) => el.value.trim() !== '',                       msg: d.errRequired },
-    { id: 'f-consent', check: (el) => el.checked,                                   msg: d.errConsent },
+    { id: 'f-name',    check: () => document.getElementById('f-name').value.trim() !== '',   msg: d.errRequired, focus: 'f-name' },
+    { id: 'f-email',   check: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(document.getElementById('f-email').value.trim()), msg: d.errEmail, focus: 'f-email' },
+    { id: 'f-type',    check: () => typeValue() !== '',                                     msg: d.errType, focus: null },
+    { id: 'f-message', check: () => document.getElementById('f-message').value.trim() !== '', msg: d.errRequired, focus: 'f-message' },
+    { id: 'f-consent', check: () => document.getElementById('f-consent').checked,           msg: d.errConsent, focus: 'f-consent' },
   ];
 
   function setError(id, msg){
@@ -277,25 +365,41 @@ if(contactForm && contactDialog){
     }
   }
   function validateField(f){
-    const el = document.getElementById(f.id);
-    const ok = f.check(el);
+    const ok = f.check();
     setError(f.id, ok ? '' : f.msg);
     return ok;
+  }
+  function focusField(f){
+    const el = f.focus ? document.getElementById(f.focus) : (typeRadios[0] || null);
+    if(el) el.focus();
   }
   // re-check a field as soon as the visitor corrects it
   fields.forEach(f => {
     const el = document.getElementById(f.id);
-    el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
-      if(el.getAttribute('aria-invalid') === 'true') validateField(f);
-    });
-    el.addEventListener('blur', () => { if(el.value || el.checked) validateField(f); });
+    const ev = (el.type === 'checkbox' || el.tagName === 'FIELDSET') ? 'change' : 'input';
+    el.addEventListener(ev, () => { if(el.getAttribute('aria-invalid') === 'true') validateField(f); });
+    if(el.tagName !== 'FIELDSET') el.addEventListener('blur', () => { if(el.value || el.checked) validateField(f); });
   });
+
+  // answers to the follow-up questions, as readable "label: value" lines for the e-mail
+  function extraDetails(){
+    return Array.from(extrasEl.querySelectorAll('input:not(:disabled)'))
+      .filter(i => i.value.trim())
+      .map(i => i.dataset.label + ': ' + i.value.trim()).join('\n');
+  }
+  function showSent(){
+    sent = true;
+    clearDraft();
+    contactForm.hidden = true;
+    successEl.hidden = false;
+    successEl.focus();
+  }
 
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     statusEl.textContent = ''; statusEl.classList.remove('err');
     const bad = fields.filter(f => !validateField(f));
-    if(bad.length){ document.getElementById(bad[0].id).focus(); return; }
+    if(bad.length){ focusField(bad[0]); return; }
 
     submitBtn.disabled = true;
     const label = submitBtn.textContent;
@@ -310,18 +414,19 @@ if(contactForm && contactDialog){
       const viaNetlify = fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString(), signal: ctrl.signal })
         .then(r => r.ok);
       // 2) Web3Forms (when a key is configured) delivers the message to the studio e-mail
+      const details = extraDetails();
       const viaMail = d.w3k
         ? fetch('https://api.web3forms.com/submit', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
               access_key: d.w3k,
-              subject: d.subject + ' — ' + document.getElementById('f-type').selectedOptions[0].textContent,
+              subject: d.subject + ' — ' + typeLabel(),
               from_name: 'ordum.sk',
               name: data.get('name'),
               email: data.get('email'),
-              type: document.getElementById('f-type').selectedOptions[0].textContent,
-              message: data.get('message'),
+              type: typeLabel(),
+              message: (details ? details + '\n\n' : '') + data.get('message'),
               lang: data.get('lang'),
             }),
             signal: ctrl.signal,
@@ -330,12 +435,9 @@ if(contactForm && contactDialog){
       const results = await Promise.allSettled([viaNetlify, viaMail]);
       clearTimeout(timer);
       if(!results.some(r => r.status === 'fulfilled' && r.value === true)) throw new Error('send failed');
-      sent = true;
-      contactForm.hidden = true;
-      successEl.hidden = false;
-      successEl.focus();
+      showSent();
     } catch(err){
-      if(err === 'bot'){ sent = true; contactForm.hidden = true; successEl.hidden = false; successEl.focus(); return; }
+      if(err === 'bot'){ showSent(); return; }
       statusEl.classList.add('err');
       statusEl.textContent = d.errSend + ' ' + d.mail + '.';
       submitBtn.disabled = false;
