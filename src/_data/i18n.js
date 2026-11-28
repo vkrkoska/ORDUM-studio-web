@@ -39,7 +39,7 @@ module.exports = {
       type: "Čo potrebujete",
       typePlaceholder: "Vyberte…",
       types: [
-        { v: "foto-video", l: "Foto / video architektúry" },
+        { v: "foto-video", l: "Foto / video" },
         { v: "studia", l: "Overovacia štúdia investičného zámeru" },
         { v: "sprievodca", l: "PDF sprievodca stavebným zákonom" },
         { v: "spolupraca", l: "Spolupráca / práca" },
@@ -72,7 +72,7 @@ module.exports = {
     prevLabel: "predošlý projekt",
     nextLabel: "nasledovný projekt",
     imageViewer: "Prehliadač obrázkov",
-    metaDescription: "ORDUM studio — kreatívne štúdio z Bratislavy: architektúra, foto a video architektúry, overovacie štúdie investičných zámerov, grafika a web.",
+    metaDescription: "ORDUM studio — kreatívne štúdio z Bratislavy: architektúra, foto a video, overovacie štúdie investičných zámerov, grafika a web.",
     landingIntro: "Kreatívne štúdio z Bratislavy. Architektúra, foto a video, grafika aj web — všetko pod jedným menom. Vždy s ohľadom na existujúce: miesto, jeho históriu a materiál.",
   },
   en: {
@@ -115,7 +115,7 @@ module.exports = {
       type: "What do you need",
       typePlaceholder: "Select…",
       types: [
-        { v: "foto-video", l: "Architectural photography / video" },
+        { v: "foto-video", l: "Photo / video" },
         { v: "studia", l: "Feasibility study for an investment project" },
         { v: "sprievodca", l: "PDF guide to the Slovak Building Act" },
         { v: "spolupraca", l: "Collaboration / job" },
@@ -148,7 +148,7 @@ module.exports = {
     prevLabel: "previous project",
     nextLabel: "next project",
     imageViewer: "Image viewer",
-    metaDescription: "ORDUM studio — creative studio from Bratislava: architecture, architectural photography and video, feasibility studies for investment projects, graphics and web.",
+    metaDescription: "ORDUM studio — creative studio from Bratislava: architecture, photo and video, feasibility studies for investment projects, graphics and web.",
     landingIntro: "Creative studio from Bratislava. Architecture, photo and video, graphics and web — all under one name. Always with regard to what already exists: the place, its history and material.",
   },
 };
