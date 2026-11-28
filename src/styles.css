@@ -454,6 +454,43 @@ picture{display:block;}
 }
 
 
+/* NAV pill — glides between links; with JS the links carry no background of their own */
+.navlinks{position:relative;}
+.navpill{position:absolute; left:0; top:0; width:0; height:0; border-radius:3px; background:var(--tint); opacity:0; pointer-events:none; transition:transform .4s var(--ease), width .4s var(--ease), height .4s var(--ease), opacity .2s; view-transition-name:navpill;}
+html.nav-pill .navlinks a:hover, html.nav-pill .navlinks a.active{background:none;}
+html.nav-pill .navlinks a{position:relative; z-index:1;}
+.navlinks a:hover, .navlinks a.active{color:var(--accent);}
+
+/* page-to-page transitions: a soft cross-fade, the header stays put (where the browser supports it) */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto;}
+  header{view-transition-name:site-header;}
+  ::view-transition-old(root), ::view-transition-new(root){animation-duration:.28s;}
+}
+
+/* lazy images fade in once loaded */
+.img-wait{opacity:0;}
+.img-in{animation:ordumImgIn .55s var(--ease);}
+@keyframes ordumImgIn{from{opacity:0;}}
+
+/* contact page: copy button next to the e-mail */
+.contact-row{display:flex; align-items:baseline; gap:6px 18px; flex-wrap:wrap;}
+.copy-btn{background:none; border:0; padding:0; font-family:'Inter',sans-serif; font-weight:300; font-size:var(--fs-2xs); color:var(--grey); cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
+.copy-btn:hover{color:var(--accent);}
+.copy-btn:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+/* CALL-TO-ACTION BAR on project pages and the profile */
+.cta-bar{position:fixed; z-index:60; left:var(--content-pad-l); right:var(--content-pad-r); bottom:max(16px, env(safe-area-inset-bottom)); display:flex; align-items:center; gap:18px; background:var(--ink); color:var(--paper); border-radius:3px; padding:12px 12px 12px 22px; transform:translateY(calc(100% + 32px)); opacity:0; visibility:hidden; transition:transform .5s var(--ease), opacity .3s, visibility 0s .5s;}
+.cta-bar.show{transform:none; opacity:1; visibility:visible; transition-delay:0s;}
+.cta-bar p{flex:1; min-width:0; margin:0; font-size:var(--fs-sm);}
+.cta-bar strong{font-weight:700; display:block;}
+.cta-bar span{font-weight:300; font-size:var(--fs-2xs); opacity:.75; display:block;}
+.cta-bar .btn-accent{white-space:nowrap; padding:0.4em 1.6em;}
+.cta-bar-x{width:34px; height:34px; border:0; border-radius:3px; background:none; color:var(--paper); opacity:.7; cursor:pointer; font-size:1rem;}
+.cta-bar-x:hover{opacity:1; background:rgba(255,255,255,.14);}
+.cta-bar a:focus-visible, .cta-bar-x:focus-visible{outline:2px solid var(--paper); outline-offset:2px;}
+@media (max-width:640px){ .cta-bar{left:12px; right:12px; gap:10px; padding-left:16px;} .cta-bar span{display:none;} }
+
 /* PROJECT QUICK VIEW */
 .proj-thumb img{transition:transform .6s var(--ease);}
 @media (hover:hover){ .proj-card:hover .proj-thumb img{transform:scale(1.035);} }
@@ -683,6 +720,7 @@ picture{display:block;}
 @media (max-width:640px){
   .sheet{inset:auto 0 0 0; width:100%; height:auto; max-height:90dvh; border-left:0; border-top:1px solid var(--hairline); transform:translateY(100%); box-shadow:0 -24px 60px -36px rgba(0,0,0,.45);}
   .sheet-inner{min-height:0;}
+  .sheet-cta{position:sticky; bottom:0; margin:24px calc(-1 * clamp(24px,3.4vw,40px)) calc(-1 * clamp(24px,3.4vw,40px)); padding:14px clamp(24px,3.4vw,40px) max(14px, env(safe-area-inset-bottom)); background:var(--paper); border-top:1px solid var(--hairline);}
   .notify{width:100%;}
 }
 .services-cta{display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding-top:clamp(28px,4vw,44px);}

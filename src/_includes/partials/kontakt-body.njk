@@ -2,7 +2,7 @@
 
 <section class="contact-fill">
   <div class="content contact-big">
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <div class="contact-row"><a href="mailto:{{ site.email }}">{{ site.email }}</a><button type="button" class="copy-btn" data-copy="{{ site.email }}" data-done="{{ t.copiedMail }}" data-fail="{{ t.copyFail }}">{{ t.copyMail }}</button></div>
     <a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>
   </div>
 

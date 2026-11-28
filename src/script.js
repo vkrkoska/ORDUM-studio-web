@@ -261,6 +261,83 @@ if(lbLinks.length){
 }
 
 
+// NAV — a pill glides under the link you point at and rests under the current page. Across pages the
+// same pill morphs (CSS View Transitions, where supported), so moving around feels continuous.
+const navLinksEl = document.querySelector('.navlinks');
+if(navLinksEl){
+  const pill = document.createElement('span');
+  pill.className = 'navpill';
+  pill.setAttribute('aria-hidden', 'true');
+  navLinksEl.prepend(pill);
+  const navAs = Array.from(navLinksEl.querySelectorAll('a'));
+  let pointed = null;
+  function placePill(){
+    const a = pointed || navLinksEl.querySelector('a.active');
+    if(!a){ pill.style.opacity = '0'; return; }
+    const hidden = pill.style.opacity === '0' || pill.style.opacity === '';
+    if(hidden){ pill.style.transition = 'none'; }
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.height = a.offsetHeight + 'px';
+    pill.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+    pill.style.opacity = '1';
+    if(hidden){ void pill.offsetWidth; pill.style.transition = ''; }
+  }
+  navAs.forEach(a => {
+    a.addEventListener('mouseenter', () => { pointed = a; placePill(); });
+    a.addEventListener('focus', () => { pointed = a; placePill(); });
+    a.addEventListener('blur', () => { pointed = null; placePill(); });
+  });
+  navLinksEl.addEventListener('mouseleave', () => { pointed = null; placePill(); });
+  // the services link lights up while scrolling on the home page
+  new MutationObserver(placePill).observe(navLinksEl, { attributes: true, attributeFilter: ['class'], subtree: true });
+  placePill();
+  window.addEventListener('resize', placePill);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+  document.documentElement.classList.add('nav-pill');
+}
+
+// IMAGES — lazy images fade in once they have loaded, instead of popping in
+document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+  if(img.complete) return;
+  img.classList.add('img-wait');
+  const show = () => { if(!img.classList.contains('img-wait')) return; img.classList.remove('img-wait'); img.classList.add('img-in'); };
+  img.addEventListener('load', show, {once:true});
+  img.addEventListener('error', show, {once:true});
+  setTimeout(show, 5000); // never leave a picture hidden
+});
+
+// CONTACT PAGE — copy the e-mail address with one click
+document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {
+  const text = btn.dataset.copy;
+  const fail = () => showToast(btn.dataset.fail + ' ' + text);
+  try { navigator.clipboard.writeText(text).then(() => showToast(btn.dataset.done), fail); } catch(e){ fail(); }
+}));
+
+// CALL-TO-ACTION BAR (project pages, profile) — slides up after half of the page has been read,
+// can be dismissed for the rest of the visit, and steps aside near the footer and under pop-ups
+const ctaBar = document.getElementById('ctaBar');
+if(ctaBar){
+  let gone = false, nearFooter = false;
+  try { gone = sessionStorage.getItem('ordum-cta-dismissed') === '1'; } catch(e){}
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const read = max > 0 && window.scrollY / max > 0.5;
+    ctaBar.classList.toggle('show', read && !gone && !nearFooter && !document.querySelector('dialog[open]'));
+  };
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  if(footerEl && 'IntersectionObserver' in window){
+    new IntersectionObserver((es) => { nearFooter = es[0].isIntersecting; update(); }).observe(footerEl);
+  }
+  document.getElementById('ctaBarClose').addEventListener('click', () => {
+    gone = true;
+    try { sessionStorage.setItem('ordum-cta-dismissed', '1'); } catch(e){}
+    update();
+  });
+  document.querySelectorAll('dialog').forEach(d => { d.addEventListener('close', update); d.addEventListener('toggle', update); });
+  update();
+}
+
 // SERVICES (home) — rows animate in when they come into view, open a side panel with details
 // (what you get, how it works) and lead on to the contact pop-up with the type pre-selected.
 // The panel text lives in the page (<template>), so it is also readable without JavaScript.

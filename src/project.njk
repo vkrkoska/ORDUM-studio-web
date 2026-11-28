@@ -80,3 +80,4 @@ layout: layouts/base.njk
   <a href="{{ nav.founder }}#projekty" class="pn-index">{{ t.projectIndex }}</a>
   <a href="{% if locale == 'en' %}/en/project-{{ pp.next.number }}.html{% else %}/project-{{ pp.next.number }}.html{% endif %}" class="pn-next" rel="next"><span class="pn-label">{{ t.nextLabel }} →</span><span class="pn-title">{{ pp.next[locale].title }}</span></a>
 </div>
+{% include "partials/cta-bar.njk" %}
