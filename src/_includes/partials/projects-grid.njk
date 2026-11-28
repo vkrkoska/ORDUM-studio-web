@@ -12,6 +12,8 @@
           <span class="ptag">{{ L.tag }}</span>
         </div>
       </div>
+      <dl class="qv-meta" hidden>{% for row in p.meta_rows %}<div><dt>{{ row.label[lang] }}</dt><dd>{{ row.value[lang] }}</dd></div>{% endfor %}</dl>
+      <p class="qv-desc" hidden>{{ p.body[lang][0] }}</p>
     </a>
 {% endfor %}
   </div>

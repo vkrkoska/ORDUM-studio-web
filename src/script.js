@@ -261,6 +261,81 @@ if(lbLinks.length){
 }
 
 
+// PROJECT QUICK VIEW — a click on a project card opens a preview (image, facts, short text) with
+// previous/next, so a visitor can look through the projects without leaving the list. The cards
+// stay real links: middle-click / ctrl-click / no JS still go straight to the project page.
+const qvDialog = document.getElementById('quickView');
+const projCards = Array.from(document.querySelectorAll('.proj-card'));
+if(qvDialog && projCards.length){
+  const $ = (id) => document.getElementById(id);
+  const qvOrder = () => projCards.filter(c => !c.classList.contains('hidden'));
+  let qvCard = null;
+
+  function qvFill(card, swap){
+    qvCard = card;
+    const list = qvOrder();
+    const idx = list.indexOf(card);
+    $('qvNum').textContent = card.querySelector('.thumb-info .num').textContent;
+    $('qvTitle').textContent = card.querySelector('.ptitle').textContent;
+    $('qvPlace').textContent = card.querySelector('.place').textContent;
+    $('qvText').textContent = card.querySelector('.qv-desc')?.textContent || '';
+    $('qvFacts').innerHTML = card.querySelector('.qv-meta')?.innerHTML || '';
+    $('qvOpen').href = card.getAttribute('href');
+    $('qvCount').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+    const pic = card.querySelector('picture');
+    const holder = $('qvImg');
+    if(pic){
+      const clone = pic.cloneNode(true);
+      clone.querySelectorAll('source, img').forEach(el => el.setAttribute('sizes', '(max-width:760px) 100vw, 60vw'));
+      const img = clone.querySelector('img');
+      if(img){ img.removeAttribute('loading'); img.removeAttribute('fetchpriority'); }
+      holder.replaceChildren(clone);
+      if(swap){ holder.classList.remove('swap'); void holder.offsetWidth; holder.classList.add('swap'); }
+    }
+  }
+  function qvStep(dir){
+    const list = qvOrder();
+    qvFill(list[(list.indexOf(qvCard) + dir + list.length) % list.length], true);
+  }
+
+  projCards.forEach(card => card.addEventListener('click', (e) => {
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    qvFill(card, false);
+    openDialog(qvDialog, card);
+    if(!REDUCED && qvDialog.animate){
+      // grow the preview out of the clicked card
+      const from = (card.querySelector('.proj-thumb') || card).getBoundingClientRect();
+      const to = qvDialog.getBoundingClientRect();
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      const sx = Math.max(0.3, from.width / to.width), sy = Math.max(0.3, from.height / to.height);
+      qvDialog.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+  }));
+  $('qvPrev').addEventListener('click', () => qvStep(-1));
+  $('qvNext').addEventListener('click', () => qvStep(1));
+  qvDialog.addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowLeft') qvStep(-1);
+    if(e.key === 'ArrowRight') qvStep(1);
+  });
+
+  // pointer devices: a small label follows the cursor over the cards, so it is clear they open a preview
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const tip = document.createElement('div');
+    tip.className = 'cursor-tip';
+    tip.setAttribute('aria-hidden', 'true');
+    tip.textContent = qvDialog.dataset.hint;
+    document.body.appendChild(tip);
+    document.addEventListener('mousemove', (e) => {
+      tip.style.transform = 'translate(' + (e.clientX + 16) + 'px,' + (e.clientY + 16) + 'px)';
+      tip.classList.toggle('on', !!e.target.closest('.proj-card') && !qvDialog.open);
+    }, {passive:true});
+    document.addEventListener('mouseleave', () => tip.classList.remove('on'));
+  }
+}
+
+
 // CONTACT FORM — one pop-up on every page. Validates in the page (accessible inline errors), shows
 // follow-up questions that fit the chosen enquiry type, keeps an unsent draft for the session, posts
 // to Netlify Forms (copy in the dashboard) and Web3Forms (e-mail) and confirms without reloading.

@@ -1,0 +1,19 @@
+<dialog id="quickView" class="qv-dialog" aria-label="{{ t.qvLabel }}" data-hint="{{ t.qvHint }}">
+  <div class="qv-grid">
+    <div class="qv-img" id="qvImg"></div>
+    <div class="qv-side">
+      <button type="button" class="dialog-close qv-close" data-close-dialog aria-label="{{ t.closeLabel }}">✕</button>
+      <span class="qv-num" id="qvNum"></span>
+      <h2 class="qv-title" id="qvTitle"></h2>
+      <p class="qv-place" id="qvPlace"></p>
+      <dl class="qv-facts" id="qvFacts"></dl>
+      <p class="qv-text" id="qvText"></p>
+      <div class="qv-nav">
+        <button type="button" class="qv-step" id="qvPrev" aria-label="{{ t.qvPrev }}">←</button>
+        <span class="qv-count" id="qvCount" aria-live="polite"></span>
+        <button type="button" class="qv-step" id="qvNext" aria-label="{{ t.qvNext }}">→</button>
+        <a class="btn-accent qv-open" id="qvOpen" href="#">{{ t.qvOpen }}</a>
+      </div>
+    </div>
+  </div>
+</dialog>
