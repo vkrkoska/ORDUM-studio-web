@@ -166,10 +166,31 @@ if(lbLinks.length){
 // shows a confirmation without reloading. Without JS the form still posts normally and Netlify
 // redirects to the thank-you page.
 const contactForm = document.getElementById('contactForm');
-if(contactForm){
+const contactDialog = document.getElementById('contactDialog');
+if(contactForm && contactDialog){
+  let sent = false;
+  const openContact = () => { if(!contactDialog.open) contactDialog.showModal(); };
+  document.querySelectorAll('[data-open-contact]').forEach(b => b.addEventListener('click', openContact));
+  document.querySelectorAll('[data-close-contact]').forEach(b => b.addEventListener('click', () => contactDialog.close()));
+  // a click on the dimmed backdrop (outside the white panel) closes the pop-up
+  contactDialog.addEventListener('click', (e) => { if(e.target === contactDialog) contactDialog.close(); });
+  // after a successful send, the next opening starts with a fresh form
+  contactDialog.addEventListener('close', () => {
+    if(!sent) return;
+    sent = false;
+    contactForm.reset();
+    contactForm.hidden = false;
+    document.getElementById('formSuccess').hidden = true;
+    submitBtn.disabled = false;
+    submitBtn.textContent = submitLabel;
+  });
+  // /kontakt#sprava (e.g. the button in the home services section) opens the pop-up straight away
+  if(location.hash === '#sprava') openContact();
+
   const d = contactForm.dataset;
   const statusEl = document.getElementById('f-status');
   const submitBtn = document.getElementById('f-submit');
+  const submitLabel = submitBtn.textContent;
   const successEl = document.getElementById('formSuccess');
   const fields = [
     { id: 'f-name',    check: (el) => el.value.trim() !== '',                       msg: d.errRequired },
@@ -221,6 +242,7 @@ if(contactForm){
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, signal: ctrl.signal });
       clearTimeout(timer);
       if(!res.ok) throw new Error('HTTP ' + res.status);
+      sent = true;
       contactForm.hidden = true;
       successEl.hidden = false;
       successEl.focus();

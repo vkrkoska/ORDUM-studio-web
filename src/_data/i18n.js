@@ -29,6 +29,8 @@ module.exports = {
     ordoGloss: "poriadok, usporiadanie",
     stratumGloss: "vrstva, čítanie v čase",
     ctaWrite: "napísať nám →",
+    contactBtn: "kontaktovať",
+    closeLabel: "Zavrieť",
     cvDownload: "stiahnuť CV (PDF)",
     sendMail: "Napíšte nám",
     form: {
@@ -103,6 +105,8 @@ module.exports = {
     ordoGloss: "order, arrangement",
     stratumGloss: "layer, reading through time",
     ctaWrite: "write to us →",
+    contactBtn: "get in touch",
+    closeLabel: "Close",
     cvDownload: "download CV (PDF)",
     sendMail: "Write to us",
     form: {
