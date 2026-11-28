@@ -25,7 +25,7 @@
   "@type": "CreativeWork",
   "name": _p[lang].title,
   "description": _p.body[lang][0],
-  "image": (_p.hero.image | absUrl),
+  "image": (ogImages[_p.hero.image] | absUrl),
   "url": page.url | cleanUrl | absUrl,
   "inLanguage": lang,
   "creator": { "@type": "Organization", "name": "ORDUM studio", "url": "https://www.ordum.sk/" }

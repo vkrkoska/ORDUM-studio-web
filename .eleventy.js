@@ -10,12 +10,19 @@ function loadProjects() {
     .map((f) => yaml.load(fs.readFileSync(path.join(dir, f), "utf8")));
 }
 
-module.exports = function (eleventyConfig) {
+const IMG_OPTIONS = require("./image-options.js");
+
+module.exports = async function (eleventyConfig) {
+  // eleventy-img is ESM-only, so it is loaded with a dynamic import
+  const { default: Image } = await import("@11ty/eleventy-img");
+  const srcFile = (src) => path.join(__dirname, "src", src);
+
   eleventyConfig.addDataExtension("yml", (contents) => yaml.load(contents));
 
   eleventyConfig.addPassthroughCopy({ "src/styles.css": "styles.css" });
   eleventyConfig.addPassthroughCopy({ "src/script.js": "script.js" });
-  eleventyConfig.addPassthroughCopy({ "src/images": "images" });
+  // originals are NOT published — every image is resized/re-encoded by the "img" shortcode below
+  eleventyConfig.addPassthroughCopy({ "src/images/og-default.jpg": "images/og-default.jpg" });
   eleventyConfig.addPassthroughCopy({ "src/fonts": "fonts" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
@@ -30,6 +37,26 @@ module.exports = function (eleventyConfig) {
     (u || "/").replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "") || "/"
   );
   eleventyConfig.addFilter("absUrl", (u) => SITE_URL + u);
+
+  // <picture> with webp + jpeg at several widths, intrinsic width/height (no layout shift),
+  // lazy loading by default (pass eager=true for the first image on a page)
+  eleventyConfig.addAsyncShortcode("img", async (src, alt, sizes, eager) => {
+    const metadata = await Image(srcFile(src), IMG_OPTIONS);
+    return Image.generateHTML(metadata, {
+      alt: alt || "",
+      sizes: sizes || "100vw",
+      loading: eager ? "eager" : "lazy",
+      decoding: "async",
+      ...(eager ? { fetchpriority: "high" } : {}),
+    });
+  });
+
+  // URL of the large version used by the lightbox (webp, up to 2200px wide)
+  eleventyConfig.addAsyncShortcode("imgUrl", async (src) => {
+    const metadata = await Image(srcFile(src), IMG_OPTIONS);
+    const list = metadata.webp;
+    return list[list.length - 1].url;
+  });
 
   eleventyConfig.addCollection("projects", () =>
     loadProjects().sort((a, b) => a.order - b.order)

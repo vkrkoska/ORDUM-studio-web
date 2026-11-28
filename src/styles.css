@@ -245,15 +245,15 @@ nav{
 footer{
   margin-top:auto;
   border-top:1px solid var(--hairline);
-  padding:18px var(--content-pad-r) 18px var(--content-pad-l);
-  display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 28px; color:var(--grey);
+  padding:18px var(--content-pad-r) 18px var(--content-pad-r);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  text-align:center; color:var(--grey);
   font-family:'Inter', sans-serif; font-weight:300; font-size:var(--fs-2xs);
   position:relative; z-index:55; background-color:var(--paper);
 }
-.footer-line{display:flex; flex-wrap:wrap; gap:2px 18px;}
-.footer-links{display:flex; gap:18px;}
+.footer-line{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 18px;}
+.footer-links{display:flex; justify-content:center; gap:18px;}
 .footer-links a:hover{color:var(--accent);}
-@media (max-width:640px){ footer{flex-direction:column; align-items:flex-start;} }
 
 /* scroll progress indicator — thin line centered in the gutter, confined to the area below
    the header (never crosses over it), growing from 0 as the page scrolls. The small square
@@ -410,6 +410,7 @@ a.wordmark:hover{color:var(--accent);}
 .proj-card.hidden{display:none;}
 
 .proj-thumb{position:relative; overflow:hidden; background:var(--paper);}
+picture{display:block;}
 .proj-thumb img{width:100%; height:auto; display:block;}
 
 /* hover overlay — image tints accent-blue (multiply) and its meta surfaces on top,

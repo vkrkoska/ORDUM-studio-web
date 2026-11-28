@@ -35,7 +35,7 @@
     <h2 class="section-label">{{ t.photoLabel }}</h2>
   <div class="photo-grid">
     {% for ph in pages['viktor-krkoska'].photos %}
-    <a href="{{ ph.image }}"><img src="{{ ph.image }}" alt="{{ ph.alt[lang] }}"></a>
+    <a href="{% imgUrl ph.image %}">{% img ph.image, ph.alt[lang], "(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" %}</a>
     {% endfor %}
   </div>
   </div>

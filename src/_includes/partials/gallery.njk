@@ -20,7 +20,7 @@
 {% set L = p[lang] %}
     <a href="{% if lang == 'en' %}/en/project-{{ p.number }}.html{% else %}/project-{{ p.number }}.html{% endif %}" class="proj-card" data-cat="{{ p.category }}" data-search="{{ L.search }}" aria-label="{{ p.number }} — {{ L.title }}, {{ L.place }}">
       <div class="proj-thumb">
-        <img src="{{ p.thumbnail.image }}" alt="{{ p.thumbnail.alt[lang] }}">
+        {% img p.thumbnail.image, p.thumbnail.alt[lang], "(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" %}
         <div class="thumb-tint"></div>
         <div class="thumb-info">
           <span class="num">{{ p.number }}</span>

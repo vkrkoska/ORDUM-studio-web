@@ -10,7 +10,7 @@ eleventyComputed:
   title: "ORDUM studio — {{ pp.project.page_title[pp.locale] }}"
   navActive: "projekt"
   description: "{{ pp.project.body[pp.locale][0] }}"
-  ogImage: "{{ pp.project.hero.image }}"
+  ogImage: "{{ ogImages[pp.project.hero.image] }}"
   ogImageAlt: "{{ pp.project.hero.alt[pp.locale] }}"
   langUrls:
     sk: "/project-{{ pp.project.number }}.html"
@@ -45,20 +45,20 @@ layout: layouts/base.njk
     </div>
 
     <div class="detail-thumb">
-      <img src="{{ project.hero.image }}" alt="{{ project.hero.alt[locale] }}">
+      {% img project.hero.image, project.hero.alt[locale], "(max-width:900px) 100vw, 50vw", true %}
     </div>
   </div>
 
   {% if project.sketch_block %}
   <div class="sketch-block">
-    <a href="{{ project.sketch_block.image }}"><img src="{{ project.sketch_block.image }}" alt="{{ project.sketch_block.caption[locale] }}"></a>
+    <a href="{% imgUrl project.sketch_block.image %}">{% img project.sketch_block.image, project.sketch_block.caption[locale], "90vw" %}</a>
     <span class="cap">{{ project.sketch_block.caption[locale] }}</span>
   </div>
   {% endif %}
 
   <div class="gallery">
     {% for img in project.gallery %}
-    <a href="{{ img.image }}" target="_blank" rel="noopener"{% if img.wide %} class="wide"{% endif %}><img src="{{ img.image }}" alt="{{ img.alt[locale] }}"></a>
+    <a href="{% imgUrl img.image %}" target="_blank" rel="noopener"{% if img.wide %} class="wide"{% endif %}>{% img img.image, img.alt[locale], ("90vw" if img.wide else "(max-width:700px) 100vw, 45vw") %}</a>
     {% endfor %}
   </div>
 
@@ -67,7 +67,7 @@ layout: layouts/base.njk
     <h2 class="section-label">{{ t.drawingsLabel }}</h2>
     {% for d in project.drawings %}
     <div class="drawing-item">
-      <a href="{{ d.image }}" target="_blank" rel="noopener"><img src="{{ d.image }}" alt="{{ d.caption[locale] }}"></a>
+      <a href="{% imgUrl d.image %}" target="_blank" rel="noopener">{% img d.image, d.caption[locale], "90vw" %}</a>
       <div class="dcap">{{ d.caption[locale] }}</div>
     </div>
     {% endfor %}

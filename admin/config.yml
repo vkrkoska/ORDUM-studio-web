@@ -197,14 +197,8 @@ collections:
           - { label: Sídlo, name: seat, widget: string, hint: "Ulica a číslo, PSČ, mesto." }
           - { label: IČO, name: ico, widget: string }
           - { label: DIČ, name: dic, widget: string, required: false, hint: "Nechajte prázdne, ak ho nechcete zobrazovať. IČ DPH sem NEPÍŠTE, kým firma nie je platiteľ DPH." }
-          - label: Zápis v obchodnom registri (celý text, stránka Kontakt)
+          - label: Zápis v obchodnom registri (stránka Kontakt)
             name: register
-            widget: object
-            fields:
-              - { label: Slovensky, name: sk, widget: string }
-              - { label: Anglicky, name: en, widget: string }
-          - label: Zápis v obchodnom registri (skrátene, pätička)
-            name: register_short
             widget: object
             fields:
               - { label: Slovensky, name: sk, widget: string }
