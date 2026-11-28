@@ -1,23 +1,78 @@
+{% set sv = pages.services %}
 <div id="sluzby"></div>
 
 <section class="services">
   <div class="content">
-    <h2 class="section-label">{{ pages.services.title[lang] }}</h2>
-    <div class="service-list">
-      {% for it in pages.services.items %}
-      <div class="service">
+    <h2 class="section-label">{{ sv.title[lang] }}</h2>
+    <div class="service-list" id="serviceList">
+      {% for it in sv.items %}
+      <div class="service" id="sluzba-{{ it.type }}" data-type="{{ it.type }}" style="--i:{{ loop.index0 }}">
         <span class="snum">0{{ loop.index }}</span>
         <h3>{{ it.title[lang] }}{% if it.status and it.status[lang] %} <span class="sstatus">{{ it.status[lang] }}</span>{% endif %}</h3>
         <div class="sbody">
           <p>{{ it.text[lang] }}</p>
-          {% if it.link and it.link.url %}<a class="inline-link" href="{{ it.link.url[lang] }}">{{ it.link.label[lang] }}</a>{% endif %}
+          <div class="sactions">
+            {% if it.link and it.link.url %}<a class="inline-link" href="{{ it.link.url[lang] }}">{{ it.link.label[lang] }}</a>{% endif %}
+            {% if it.get %}<button type="button" class="svc-more" data-panel="{{ it.type }}" aria-haspopup="dialog">{{ sv.panel.more[lang] }}</button>{% endif %}
+            {% if it.type == "sprievodca" %}<button type="button" class="svc-more" id="notifyBtn" aria-expanded="false" aria-controls="notifyForm">{{ sv.panel.ctaSoon[lang] }}</button>{% endif %}
+          </div>
+          {% if it.get %}
+          <template id="svc-{{ it.type }}">
+            <h3 class="sp-h">{{ (sv.panel.soonLabel if (it.status and it.status[lang]) else sv.panel.getLabel)[lang] }}</h3>
+            <ul>{% for g in it.get[lang] %}<li>{{ g }}</li>{% endfor %}</ul>
+            {% if it.steps %}<h3 class="sp-h">{{ sv.panel.stepsLabel[lang] }}</h3>
+            <ol>{% for st in it.steps[lang] %}<li>{{ st }}</li>{% endfor %}</ol>{% endif %}
+          </template>
+          {% endif %}
+          {% if it.type == "sprievodca" %}
+          {% set n = t.notify %}
+          <form id="notifyForm" class="notify" name="guide-notify" method="POST" action="{{ nav.thanks }}" data-netlify="true" data-netlify-honeypot="bot-field" novalidate hidden
+                role="group" aria-label="{{ n.openLabel }}"
+                data-w3k="{{ site.web3forms_key }}" data-subject="{{ n.subject }}" data-mail="{{ site.email }}"
+                data-ok="{{ n.ok }}" data-err-email="{{ n.errEmail }}" data-err-consent="{{ n.errConsent }}" data-err-send="{{ n.errSend }}" data-sending="{{ n.sending }}">
+            <input type="hidden" name="form-name" value="guide-notify">
+            <input type="hidden" name="lang" value="{{ lang }}">
+            <p class="hp" aria-hidden="true"><label>Neplňte toto pole <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <h4>{{ n.title }}</h4>
+            <p class="notify-text">{{ n.text }}</p>
+            <div class="field">
+              <label for="n-email">{{ n.email }}</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="n-email-err">
+              <span class="ferr" id="n-email-err" hidden></span>
+            </div>
+            <div class="field">
+              <label class="check">
+                <input id="n-consent" name="consent" type="checkbox" value="yes" required aria-describedby="n-consent-err">
+                <span>{{ n.consentBefore }}<a class="inline-link" href="{{ nav.privacy }}" target="_blank" rel="noopener">{{ n.consentLink }}</a>.</span>
+              </label>
+              <span class="ferr" id="n-consent-err" hidden></span>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn-accent" id="n-submit">{{ n.submit }}</button><p class="form-status" id="n-status" role="status" aria-live="polite"></p></div>
+          </form>
+          {% endif %}
         </div>
       </div>
       {% endfor %}
     </div>
     <div class="services-cta">
-      <p>{{ pages.services.cta[lang] }}</p>
-      <a href="{{ nav.kontakt }}#sprava" class="btn-accent">{{ t.ctaWrite }}</a>
+      <p>{{ sv.cta[lang] }}</p>
+      <a href="{{ nav.kontakt }}#sprava" class="btn-accent" data-open-contact data-type="navrh">{{ t.ctaWrite }}</a>
     </div>
   </div>
 </section>
+
+<dialog id="servicePanel" class="sheet" aria-labelledby="spTitle"
+        data-cta="{{ sv.panel.cta[lang] }}" data-cta-soon="{{ sv.panel.ctaSoon[lang] }}">
+  <div class="sheet-inner">
+    <button type="button" class="dialog-close sheet-close" data-close-dialog aria-label="{{ t.closeLabel }}">✕</button>
+    <span class="sp-badge" id="spBadge"></span>
+    <h2 class="sp-title" id="spTitle"></h2>
+    <p class="sp-text" id="spText"></p>
+    <div class="sp-body" id="spBody"></div>
+    <p class="sp-link" id="spLink" hidden></p>
+    <div class="sheet-cta">
+      <button type="button" class="btn-accent" id="spGo"></button>
+      <p class="sp-note">{{ sv.panel.note[lang] }}</p>
+    </div>
+  </div>
+</dialog>

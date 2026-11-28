@@ -5,12 +5,14 @@ body:
   sk:
     - "Prevádzkovateľom osobných údajov je {company}, {seat}, IČO {ico}."
     - "Údaje, ktoré nám pošlete e-mailom alebo cez kontaktný formulár (meno, e-mail, telefón, obsah správy), používame len na odpoveď na vašu požiadavku a na prípravu ponuky alebo zmluvy (čl. 6 ods. 1 písm. b) GDPR). Uchovávame ich, kým je to potrebné na tento účel; údaje z faktúr a zmlúv po dobu podľa účtovných a daňových predpisov."
+    - "Ak nám cez oznámenie o spustení sprievodcu zanecháte e-mail, použijeme ho len na jednu správu pri spustení (čl. 6 ods. 1 písm. a) GDPR, súhlas). Súhlas môžete kedykoľvek odvolať e-mailom na {email}; údaj potom vymažeme."
     - "Údaje neposkytujeme tretím stranám okrem účtovníka a poskytovateľov e-mailu a webhostingu."
     - "Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a námietku, a právo podať sťažnosť Úradu na ochranu osobných údajov SR."
     - "Kontakt: {email}."
   en:
     - "The controller of personal data is {company}, {seat}, Company ID (IČO) {ico}."
     - "The data you send us by e-mail or through the contact form (name, e-mail, telephone, content of your message) is used only to reply to your enquiry and to prepare a quotation or contract (Art. 6(1)(b) GDPR). We keep it for as long as needed for this purpose; data from invoices and contracts is kept for the period required by accounting and tax law."
+    - "If you leave your e-mail through the launch notification for the guide, we use it only for a single message when it launches (Art. 6(1)(a) GDPR, consent). You can withdraw your consent at any time by e-mail to {email}; we will then delete it."
     - "We do not pass data to third parties other than our accountant and our e-mail and web-hosting providers."
     - "You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with the Office for Personal Data Protection of the Slovak Republic."
     - "Contact: {email}."

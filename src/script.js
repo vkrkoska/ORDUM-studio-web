@@ -261,6 +261,139 @@ if(lbLinks.length){
 }
 
 
+// SERVICES (home) — rows animate in when they come into view, open a side panel with details
+// (what you get, how it works) and lead on to the contact pop-up with the type pre-selected.
+// The panel text lives in the page (<template>), so it is also readable without JavaScript.
+const serviceList = document.getElementById('serviceList');
+const servicePanel = document.getElementById('servicePanel');
+if(serviceList){
+  // entry animation: hold the rows back only when the list starts below the fold, then play once
+  if('IntersectionObserver' in window && !REDUCED && serviceList.getBoundingClientRect().top > window.innerHeight * 0.85){
+    serviceList.classList.add('will-play');
+    const io = new IntersectionObserver((entries) => {
+      if(!entries[0].isIntersecting) return;
+      io.disconnect();
+      serviceList.classList.remove('will-play');
+      serviceList.classList.add('play');
+    }, {threshold: 0.2});
+    io.observe(serviceList);
+    setTimeout(() => serviceList.classList.remove('will-play'), 8000); // never leave rows hidden
+  }
+
+  const notifyForm = document.getElementById('notifyForm');
+  const notifyBtn = document.getElementById('notifyBtn');
+  function toggleNotify(open){
+    if(!notifyForm) return;
+    const on = open === undefined ? notifyForm.hidden : open;
+    notifyForm.hidden = !on;
+    notifyBtn.setAttribute('aria-expanded', String(on));
+    if(on) setTimeout(() => document.getElementById('n-email').focus({preventScroll:true}), 60);
+  }
+
+  let panelRow = null;
+  function openPanel(row, opener){
+    panelRow = row;
+    const type = row.dataset.type;
+    const tpl = document.getElementById('svc-' + type);
+    if(!tpl) return;
+    const soon = !!row.querySelector('.sstatus');
+    const badge = document.getElementById('spBadge');
+    badge.textContent = soon ? row.querySelector('.sstatus').textContent : row.querySelector('.snum').textContent;
+    badge.classList.toggle('is-status', soon);
+    document.getElementById('spTitle').textContent = Array.from(row.querySelector('h3').childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    document.getElementById('spText').textContent = row.querySelector('.sbody p').textContent;
+    const body = document.getElementById('spBody');
+    body.replaceChildren(tpl.content.cloneNode(true));
+    body.querySelectorAll('.sp-h, li').forEach((el, k) => el.style.setProperty('--k', k));
+    const link = row.querySelector('.sbody .sactions a');
+    const linkBox = document.getElementById('spLink');
+    linkBox.hidden = !link;
+    linkBox.replaceChildren();
+    if(link){ const a = link.cloneNode(true); linkBox.appendChild(a); }
+    document.getElementById('spGo').textContent = soon ? servicePanel.dataset.ctaSoon : servicePanel.dataset.cta;
+    openDialog(servicePanel, opener);
+  }
+  serviceList.querySelectorAll('.service').forEach(row => {
+    // the whole row is a mouse target; keyboard and screen-reader users use the visible button
+    row.addEventListener('click', (e) => {
+      if(e.target.closest('a, button, form, input, label')) return;
+      if(row.querySelector('[data-panel]')) openPanel(row, row.querySelector('[data-panel]'));
+    });
+  });
+  serviceList.querySelectorAll('[data-panel]').forEach(btn => btn.addEventListener('click', () => openPanel(btn.closest('.service'), btn)));
+
+  document.getElementById('spGo').addEventListener('click', () => {
+    const type = panelRow.dataset.type;
+    const soon = !!panelRow.querySelector('.sstatus');
+    closeDialog(servicePanel);
+    setTimeout(() => {
+      if(soon && notifyBtn){ notifyBtn.scrollIntoView({block:'center', behavior: REDUCED ? 'auto' : 'smooth'}); toggleNotify(true); }
+      else if(window.openContact) window.openContact(panelRow.querySelector('[data-panel]'), type);
+    }, REDUCED ? 0 : 290);
+  });
+
+  // a link such as /?sluzba=foto-video opens that service's panel straight away
+  const wanted = new URLSearchParams(location.search).get('sluzba');
+  if(wanted){
+    const row = document.getElementById('sluzba-' + wanted);
+    if(row){ row.scrollIntoView({block:'center'}); openPanel(row, row.querySelector('[data-panel]')); }
+  }
+
+  // "pripravujeme" notification: e-mail + consent, sent to Netlify Forms and Web3Forms like the contact form
+  if(notifyForm){
+    notifyBtn.addEventListener('click', () => toggleNotify());
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && !notifyForm.hidden){ toggleNotify(false); notifyBtn.focus(); } });
+    document.addEventListener('click', (e) => { if(!notifyForm.hidden && !e.target.closest('#notifyForm, #notifyBtn, #servicePanel')) toggleNotify(false); });
+    const nd = notifyForm.dataset;
+    const nStatus = document.getElementById('n-status');
+    const nBtn = document.getElementById('n-submit');
+    const setErr = (id, msg) => {
+      const el = document.getElementById(id), err = document.getElementById(id + '-err');
+      if(msg){ el.setAttribute('aria-invalid', 'true'); err.textContent = msg; err.hidden = false; }
+      else { el.removeAttribute('aria-invalid'); err.textContent = ''; err.hidden = true; }
+    };
+    ['n-email', 'n-consent'].forEach(id => document.getElementById(id).addEventListener(id === 'n-email' ? 'input' : 'change', () => setErr(id, '')));
+    notifyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      nStatus.textContent = ''; nStatus.classList.remove('err');
+      const mail = document.getElementById('n-email').value.trim();
+      const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
+      const okConsent = document.getElementById('n-consent').checked;
+      setErr('n-email', okMail ? '' : nd.errEmail);
+      setErr('n-consent', okConsent ? '' : nd.errConsent);
+      if(!okMail){ document.getElementById('n-email').focus(); return; }
+      if(!okConsent){ document.getElementById('n-consent').focus(); return; }
+      nBtn.disabled = true;
+      const label = nBtn.textContent; nBtn.textContent = nd.sending;
+      try {
+        if(notifyForm.elements['bot-field'].value) throw 'bot';
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        const data = new FormData(notifyForm);
+        const viaNetlify = fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString(), signal: ctrl.signal }).then(r => r.ok);
+        const viaMail = nd.w3k
+          ? fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ access_key: nd.w3k, subject: nd.subject, from_name: 'ordum.sk', email: mail, message: nd.subject + ': ' + mail, lang: data.get('lang') }), signal: ctrl.signal })
+              .then(r => r.ok ? r.json().then(j => j.success === true) : false)
+          : Promise.resolve(false);
+        const results = await Promise.allSettled([viaNetlify, viaMail]);
+        clearTimeout(timer);
+        if(!results.some(r => r.status === 'fulfilled' && r.value === true)) throw new Error('send failed');
+      } catch(err){
+        if(err !== 'bot'){
+          nStatus.classList.add('err'); nStatus.textContent = nd.errSend + ' ' + nd.mail + '.';
+          nBtn.disabled = false; nBtn.textContent = label;
+          return;
+        }
+      }
+      notifyForm.reset(); nBtn.disabled = false; nBtn.textContent = label;
+      toggleNotify(false);
+      showToast(nd.ok);
+    });
+  }
+}
+
+
 // PROJECT QUICK VIEW — a click on a project card opens a preview (image, facts, short text) with
 // previous/next, so a visitor can look through the projects without leaving the list. The cards
 // stay real links: middle-click / ctrl-click / no JS still go straight to the project page.

@@ -11,6 +11,25 @@ items:
     status:
       sk: ""
       en: ""
+    type: "navrh"
+    get:
+      sk:
+        - "Architektonickú štúdiu a variantné riešenia hmoty a dispozície"
+        - "Výkresy a prezentačné podklady na rozhodnutie"
+        - "Konzultáciu o ďalšom postupe a partneroch pre vyššie stupne"
+      en:
+        - "An architectural study and design options for massing and layout"
+        - "Drawings and presentation material to support a decision"
+        - "Advice on next steps and on partners for later design stages"
+    steps:
+      sk:
+        - "Zadanie a obhliadka miesta"
+        - "Štúdia a variantné skice"
+        - "Dopracovanie vybraného riešenia"
+      en:
+        - "Brief and site visit"
+        - "Study and design options"
+        - "Development of the chosen solution"
   - title:
       sk: "Vizualizácie"
       en: "Visualisations"
@@ -20,6 +39,25 @@ items:
     status:
       sk: ""
       en: ""
+    type: "vizualizacie"
+    get:
+      sk:
+        - "Exteriérové a interiérové zábery návrhu"
+        - "Varianty materiálov, svetla a zariadenia"
+        - "Súbory pripravené na web aj tlač"
+      en:
+        - "Exterior and interior views of the design"
+        - "Options for materials, light and furnishing"
+        - "Files ready for web and print"
+    steps:
+      sk:
+        - "Podklady (model, výkresy alebo skica)"
+        - "Prvé zábery na schválenie"
+        - "Finálne obrazy"
+      en:
+        - "Material (model, drawings or sketch)"
+        - "First views for approval"
+        - "Final images"
   - title:
       sk: "Overovacie štúdie investičného zámeru"
       en: "Feasibility studies for investment projects"
@@ -29,6 +67,25 @@ items:
     status:
       sk: ""
       en: ""
+    type: "studia"
+    get:
+      sk:
+        - "Architektonické overenie, čo sa na pozemku alebo v budove dá urobiť"
+        - "Prehľad podstatných obmedzení a rizík"
+        - "Súhrn, na základe ktorého sa dá rozhodnúť o investícii"
+      en:
+        - "An architectural check of what can be done on the site or in the building"
+        - "An overview of key constraints and risks"
+        - "A summary you can base an investment decision on"
+    steps:
+      sk:
+        - "Parcela alebo budova a váš zámer"
+        - "Overenie podmienok a variantov"
+        - "Súhrnná správa s odporúčaním"
+      en:
+        - "The site or building and your intention"
+        - "Checking conditions and options"
+        - "A summary report with a recommendation"
   - title:
       sk: "Sprievodca stavebným zákonom"
       en: "Guide to the Slovak Building Act"
@@ -38,6 +95,16 @@ items:
     status:
       sk: "pripravujeme"
       en: "in preparation"
+    type: "sprievodca"
+    get:
+      sk:
+        - "Prehľad procesu povoľovania krok za krokom"
+        - "Kontrolné zoznamy (checklisty)"
+        - "Vzory a odkazy na znenie zákona"
+      en:
+        - "An overview of the permitting process, step by step"
+        - "Checklists"
+        - "Templates and links to the text of the law"
   - title:
       sk: "Foto a video"
       en: "Photo and video"
@@ -54,6 +121,25 @@ items:
       url:
         sk: "/viktor-krkoska.html#foto"
         en: "/en/viktor-krkoska.html#foto"
+    type: "foto-video"
+    get:
+      sk:
+        - "Spracované fotografie budov a interiérov"
+        - "Krátke video alebo reels"
+        - "Súbory vhodné na web a sociálne siete"
+      en:
+        - "Edited photographs of buildings and interiors"
+        - "A short video or reels"
+        - "Files suited to web and social media"
+    steps:
+      sk:
+        - "Dohoda o objekte, termíne a použití záberov"
+        - "Fotenie alebo natáčanie na mieste"
+        - "Výber, úprava a odovzdanie"
+      en:
+        - "Agreeing the building, date and use of the images"
+        - "Shooting on site"
+        - "Selection, editing and delivery"
   - title:
       sk: "Grafika a web"
       en: "Graphics and web"
@@ -63,6 +149,47 @@ items:
     status:
       sk: ""
       en: ""
+    type: "grafika-web"
+    get:
+      sk:
+        - "Logo a základná vizuálna identita"
+        - "Tlačoviny a prezentácie"
+        - "Webové stránky pripravujeme"
+      en:
+        - "A logo and basic visual identity"
+        - "Print material and presentations"
+        - "Websites are in preparation"
+    steps:
+      sk:
+        - "Zadanie a inšpirácie"
+        - "Návrh a pripomienky"
+        - "Odovzdanie podkladov"
+      en:
+        - "Brief and references"
+        - "Design and feedback"
+        - "Handover of files"
 cta:
   sk: "Máte zámer? Napíšte nám pár viet o mieste a o tom, čo potrebujete."
   en: "Have a project in mind? Send us a few lines about the place and what you need."
+panel:
+  getLabel:
+    sk: "Čo dostanete"
+    en: "What you get"
+  soonLabel:
+    sk: "Čo bude obsahom"
+    en: "What it will contain"
+  stepsLabel:
+    sk: "Ako to prebieha"
+    en: "How it works"
+  note:
+    sk: "Rozsah a postup dohodneme podľa vášho zadania."
+    en: "We agree the scope and process based on your brief."
+  cta:
+    sk: "Mám záujem"
+    en: "I'm interested"
+  ctaSoon:
+    sk: "Dať vedieť o spustení"
+    en: "Let me know at launch"
+  more:
+    sk: "čo dostanete →"
+    en: "what you get →"
