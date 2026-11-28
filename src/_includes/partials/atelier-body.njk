@@ -1,4 +1,4 @@
-<div class="page-head"><span class="mono grey">{{ t.aboutAtelier }}</span></div>
+<div class="page-head"><h1 class="mono grey">{{ t.aboutAtelier }}</h1></div>
 
 <section class="statement">
   <div class="content statement-row">
@@ -17,36 +17,18 @@
 
 <div class="content">
   <div class="principles">
-    <span class="section-label">{{ t.principlesLabel }}</span>
+    <h2 class="section-label">{{ t.principlesLabel }}</h2>
 
     <div class="principles-grid">
-      <div class="principles-col-a">
-        {% for pr in pages.atelier.principles %}
-        {% if loop.index0 % 2 == 0 %}
-        <div class="principle">
-          <span class="pnum">{{ pr.num }}</span>
-          <div>
-            <h3>{{ pr.title[lang] }}</h3>
-            <p>{{ pr.body[lang] }}</p>
-          </div>
+      {% for pr in pages.atelier.principles %}
+      <div class="principle {{ 'p-odd' if loop.index0 % 2 == 0 else 'p-even' }}" style="--n:{{ loop.index }}">
+        <span class="pnum">{{ pr.num }}</span>
+        <div>
+          <h3>{{ pr.title[lang] }}</h3>
+          <p>{{ pr.body[lang] }}</p>
         </div>
-        {% endif %}
-        {% endfor %}
       </div>
-
-      <div class="principles-col-b">
-        {% for pr in pages.atelier.principles %}
-        {% if loop.index0 % 2 == 1 %}
-        <div class="principle">
-          <span class="pnum">{{ pr.num }}</span>
-          <div>
-            <h3>{{ pr.title[lang] }}</h3>
-            <p>{{ pr.body[lang] }}</p>
-          </div>
-        </div>
-        {% endif %}
-        {% endfor %}
-      </div>
+      {% endfor %}
     </div>
   </div>
 </div>

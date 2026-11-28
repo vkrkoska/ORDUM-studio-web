@@ -186,17 +186,46 @@ collections:
     label: Texty stránok
     files:
       - name: site
-        label: "Kontakt a pätička (na každej stránke)"
+        label: "Kontakt, firma a pätička (na každej stránke)"
         file: src/_data/site.yml
         fields:
-          - { label: E-mail, name: email, widget: string, hint: "Zobrazuje sa v hlavičke aj na stránke Kontakt." }
+          - { label: E-mail, name: email, widget: string, hint: "Zobrazuje sa v hlavičke, na stránke Kontakt aj v texte o ochrane údajov." }
           - { label: "Telefón (zobrazenie)", name: phone, widget: string, hint: "Napr. „+421 911 441 223“." }
           - { label: "Telefón (pre odkaz tel:)", name: phone_href, widget: string, hint: "Rovnaké číslo bez medzier, napr. „+421911441223“." }
           - { label: Instagram odkaz, name: instagram_url, widget: string }
-          - label: Adresa (riadky na stránke Kontakt)
-            name: address
-            widget: list
-            field: { label: Riadok, name: line, widget: string }
+          - { label: Obchodné meno, name: company, widget: string, hint: "Napr. „ORDUM studio s. r. o.“ — presne ako v obchodnom registri." }
+          - { label: Sídlo, name: seat, widget: string, hint: "Ulica a číslo, PSČ, mesto." }
+          - { label: IČO, name: ico, widget: string }
+          - { label: DIČ, name: dic, widget: string, required: false, hint: "Nechajte prázdne, ak ho nechcete zobrazovať. IČ DPH sem NEPÍŠTE, kým firma nie je platiteľ DPH." }
+          - label: Zápis v obchodnom registri (celý text, stránka Kontakt)
+            name: register
+            widget: object
+            fields:
+              - { label: Slovensky, name: sk, widget: string }
+              - { label: Anglicky, name: en, widget: string }
+          - label: Zápis v obchodnom registri (skrátene, pätička)
+            name: register_short
+            widget: object
+            fields:
+              - { label: Slovensky, name: sk, widget: string }
+              - { label: Anglicky, name: en, widget: string }
+      - name: privacy
+        label: Ochrana osobných údajov
+        file: src/_data/pages/privacy.yml
+        fields:
+          - label: Nadpis
+            name: title
+            widget: object
+            fields:
+              - { label: Slovensky, name: sk, widget: string }
+              - { label: Anglicky, name: en, widget: string }
+          - label: Odseky
+            name: body
+            widget: object
+            hint: "V texte môžete použiť {company}, {seat}, {ico} a {email} — doplnia sa z karty „Kontakt, firma a pätička“."
+            fields:
+              - { label: Slovensky, name: sk, widget: list, field: { label: Odsek, name: paragraph, widget: text } }
+              - { label: Anglicky, name: en, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
       - name: atelier
         label: Ateliér
         file: src/_data/pages/atelier.yml

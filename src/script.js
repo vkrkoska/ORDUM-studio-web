@@ -5,8 +5,8 @@ document.documentElement.classList.add('js-enabled');
 // (page content is already localized server-side by Eleventy — this only covers JS-authored text)
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'sk';
 const STR = {
-  sk: { record1: ' záznam', record24: ' záznamy', record5: ' záznamov', close: 'Zavrieť', prevImg: 'Predchádzajúci obrázok', nextImg: 'Nasledujúci obrázok' },
-  en: { record1: ' entry', record24: ' entries', record5: ' entries', close: 'Close', prevImg: 'Previous image', nextImg: 'Next image' },
+  sk: { record1: ' záznam', record24: ' záznamy', record5: ' záznamov', close: 'Zavrieť', prevImg: 'Predchádzajúci obrázok', nextImg: 'Nasledujúci obrázok', viewer: 'Prehliadač obrázkov' },
+  en: { record1: ' entry', record24: ' entries', record5: ' entries', close: 'Close', prevImg: 'Previous image', nextImg: 'Next image', viewer: 'Image viewer' },
 }[LANG];
 
 // measure the real header/footer height instead of guessing it in CSS — keeps the scroll
@@ -87,49 +87,31 @@ if(skillFills.length){
   skillFills.forEach(el => skillIo.observe(el));
 }
 
-// filtering + search (works for both list rows and grid cards — any element with data-cat)
+// filtering — works for any element with data-cat (the homepage project cards)
 const buttons = document.querySelectorAll('#filters button');
 const rows = document.querySelectorAll('[data-cat]');
 const rowcount = document.getElementById('rowcount');
-const searchInput = document.getElementById('searchInput');
 const emptyState = document.getElementById('emptyState');
 let activeFilter = 'all';
 
 function applyFilters(){
-  const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
   let visible = 0;
   rows.forEach(row => {
-    const catMatch = activeFilter === 'all' || row.dataset.cat === activeFilter;
-    const textMatch = !q || row.dataset.search.includes(q);
-    const match = catMatch && textMatch;
+    const match = activeFilter === 'all' || row.dataset.cat === activeFilter;
     row.classList.toggle('hidden', !match);
     if(match) visible++;
   });
   rowcount.textContent = visible + (visible === 1 ? STR.record1 : (visible < 5 ? STR.record24 : STR.record5));
-  emptyState.classList.toggle('show', visible === 0);
+  if(emptyState) emptyState.classList.toggle('show', visible === 0);
 }
 
-if(buttons.length){
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilter = btn.dataset.filter;
-      applyFilters();
-    });
-  });
-  if(searchInput) searchInput.addEventListener('input', applyFilters);
-}
-
-// expand/collapse project detail on click
-rows.forEach(row => {
-  row.addEventListener('click', () => {
-    const detail = row.nextElementSibling;
-    if(!detail || !detail.classList.contains('index-detail')) return;
-    const isOpen = detail.classList.contains('open');
-    document.querySelectorAll('.index-detail.open').forEach(d => d.classList.remove('open'));
-    document.querySelectorAll('.index-row.open').forEach(r => r.classList.remove('open'));
-    if(!isOpen){ detail.classList.add('open'); row.classList.add('open'); }
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+    activeFilter = btn.dataset.filter;
+    applyFilters();
   });
 });
 
@@ -140,44 +122,59 @@ const lbLinks = Array.from(document.querySelectorAll('.gallery a, .drawing-item 
 if(lbLinks.length){
   const lbOverlay = document.createElement('div');
   lbOverlay.className = 'lightbox';
+  lbOverlay.setAttribute('role', 'dialog');
+  lbOverlay.setAttribute('aria-modal', 'true');
+  lbOverlay.setAttribute('aria-label', STR.viewer);
   lbOverlay.innerHTML =
     '<button class="lb-close" aria-label="' + STR.close + '">✕</button>' +
     '<button class="lb-prev" aria-label="' + STR.prevImg + '">←</button>' +
-    '<img class="lb-img" src="" alt="">' +
+    '<img class="lb-img" alt="">' +
     '<button class="lb-next" aria-label="' + STR.nextImg + '">→</button>' +
-    '<div class="lb-caption"></div>';
+    '<div class="lb-caption" aria-live="polite"></div>';
   document.body.appendChild(lbOverlay);
 
   const lbImg = lbOverlay.querySelector('.lb-img');
   const lbCaption = lbOverlay.querySelector('.lb-caption');
+  const lbCloseBtn = lbOverlay.querySelector('.lb-close');
   let lbIndex = 0;
+  let lbOpener = null;
 
+  function lbPreload(i){
+    const link = lbLinks[(i + lbLinks.length) % lbLinks.length];
+    const img = new Image();
+    img.src = link.getAttribute('href');
+  }
   function lbShow(i){
     lbIndex = (i + lbLinks.length) % lbLinks.length;
     const link = lbLinks[lbIndex];
     const alt = link.querySelector('img')?.alt || '';
     lbImg.src = link.getAttribute('href');
     lbImg.alt = alt;
-    lbCaption.textContent = alt;
+    lbCaption.textContent = (lbIndex + 1) + ' / ' + lbLinks.length + (alt ? ' — ' + alt : '');
+    lbPreload(lbIndex + 1);
+    lbPreload(lbIndex - 1);
   }
-  function lbOpen(i){
+  function lbOpen(i, opener){
+    lbOpener = opener || null;
     lbShow(i);
     lbOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+    lbCloseBtn.focus();
   }
   function lbClose(){
     lbOverlay.classList.remove('open');
     document.body.style.overflow = '';
+    if(lbOpener) lbOpener.focus();
   }
 
   lbLinks.forEach((link, i) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      lbOpen(i);
+      lbOpen(i, link);
     });
   });
 
-  lbOverlay.querySelector('.lb-close').addEventListener('click', lbClose);
+  lbCloseBtn.addEventListener('click', lbClose);
   lbOverlay.querySelector('.lb-prev').addEventListener('click', () => lbShow(lbIndex - 1));
   lbOverlay.querySelector('.lb-next').addEventListener('click', () => lbShow(lbIndex + 1));
   lbOverlay.addEventListener('click', (e) => { if(e.target === lbOverlay) lbClose(); });
@@ -187,6 +184,13 @@ if(lbLinks.length){
     if(e.key === 'Escape') lbClose();
     if(e.key === 'ArrowLeft') lbShow(lbIndex - 1);
     if(e.key === 'ArrowRight') lbShow(lbIndex + 1);
+    if(e.key === 'Tab'){
+      // keep keyboard focus inside the viewer while it is open
+      const f = Array.from(lbOverlay.querySelectorAll('button'));
+      const first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
   });
 
   // swipe left/right to move through images on touch devices — no need to hit the arrows
@@ -202,20 +206,4 @@ if(lbLinks.length){
     lbTouchX = null;
     if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) lbShow(lbIndex + (dx < 0 ? 1 : -1));
   }, {passive:true});
-}
-
-// cursor preview (desktop only)
-const preview = document.getElementById('cursorPreview');
-const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-if(canHover && preview){
-  rows.forEach(row => {
-    row.addEventListener('mouseenter', () => {
-      preview.textContent = 'Klik pre viac →';
-      preview.classList.add('show');
-    });
-    row.addEventListener('mousemove', (e) => {
-      preview.style.transform = `translate(${e.clientX + 18}px, ${e.clientY - 50}px)`;
-    });
-    row.addEventListener('mouseleave', () => preview.classList.remove('show'));
-  });
 }

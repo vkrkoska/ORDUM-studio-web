@@ -1,14 +1,14 @@
 <header>
-  <nav class="wrap">
+  <nav class="wrap" aria-label="{{ "Hlavná navigácia" if lang == "sk" else "Main navigation" }}">
     <a href="{{ nav.home }}" class="wordmark">ORDUM</a>
     <div class="navlinks">
-        <a href="{{ nav.prace }}"{% if navActive == "prace" %} id="navPrace"{% endif %}>{{ t.prace }}</a>
+        <a href="{{ nav.prace }}"{% if navActive == "prace" %} id="navPrace"{% elif navActive == "projekt" %} class="active" aria-current="page"{% endif %}>{{ t.prace }}</a>
         <a href="{{ nav.atelier }}"{% if navActive == "atelier" %} class="active"{% endif %}>{{ t.atelier }}</a>
         <a href="{{ nav.kontakt }}"{% if navActive == "kontakt" %} class="active"{% endif %}>{{ t.kontakt }}</a>
     </div>
     <div class="navmeta">
       <div class="navsocial">
-        <a href="mailto:{{ site.email }}" aria-label="Email" title="Email">
+        <a href="mailto:{{ site.email }}" aria-label="Email" title="Email" class="nav-mail">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 6l10 7 10-7"/></svg>
         </a>
         <a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
@@ -16,8 +16,8 @@
         </a>
       </div>
       <div class="navlang">
-        <a href="{{ langUrls.sk }}" class="lang{% if lang == 'sk' %} active{% endif %}">SK</a>
-        <a href="{{ langUrls.en }}" class="lang{% if lang == 'en' %} active{% endif %}">EN</a>
+        <a href="{{ langUrls.sk }}" class="lang{% if lang == 'sk' %} active{% endif %}" lang="sk" hreflang="sk"{% if lang == 'sk' %} aria-current="true"{% endif %}>SK</a>
+        <a href="{{ langUrls.en }}" class="lang{% if lang == 'en' %} active{% endif %}" lang="en" hreflang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>EN</a>
       </div>
     </div>
   </nav>

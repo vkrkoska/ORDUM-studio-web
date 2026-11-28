@@ -1,4 +1,4 @@
-<div class="page-head"><span class="mono grey">{{ t.kontakt }}</span></div>
+<div class="page-head"><h1 class="mono grey">{{ t.kontakt }}</h1></div>
 
 <section class="contact-fill">
   <div class="content contact-big">
@@ -11,8 +11,9 @@
   </div>
 
   <div class="content contact-address">
-    {% for line in site.address %}
-    <div>{{ line }}</div>
-    {% endfor %}
+    <div>{{ site.company }}</div>
+    <div>{{ site.seat }}</div>
+    <div>{{ t.labelIco }}: {{ site.ico }}{% if site.dic %} · {{ t.labelDic }}: {{ site.dic }}{% endif %}</div>
+    <div>{{ site.register[lang] }}</div>
   </div>
 </section>

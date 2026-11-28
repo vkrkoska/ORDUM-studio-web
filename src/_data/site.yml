@@ -2,7 +2,13 @@ email: studio@ordum.sk
 phone: +421 911 441 223
 phone_href: "+421911441223"
 instagram_url: https://instagram.com/ordum.studio
-address:
-  - ORDUM studio, s.r.o.
-  - Bratislava · Nové Zámky
-  - "IČO: 35 796 901"
+company: ORDUM studio s. r. o.
+seat: Mierová 18, 821 05 Bratislava
+ico: 35 796 901
+dic: "2021498534"
+register:
+  sk: "Zapísaná v Obchodnom registri Mestského súdu Bratislava III, oddiel: Sro, vložka č. 22565/B"
+  en: "Registered in the Commercial Register of the Bratislava III City Court, Section: Sro, Insert No. 22565/B"
+register_short:
+  sk: "OR MS Bratislava III, odd. Sro, vl. č. 22565/B"
+  en: "Commercial Register, Bratislava III City Court, Sro, 22565/B"

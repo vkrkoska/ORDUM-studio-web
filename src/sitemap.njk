@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for item in collections.all %}
+{%- if item.data.langUrls and not item.data.noindex %}
+  <url>
+    <loc>{{ item.url | cleanUrl | absUrl }}</loc>
+    <xhtml:link rel="alternate" hreflang="sk" href="{{ item.data.langUrls.sk | cleanUrl | absUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ item.data.langUrls.en | cleanUrl | absUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ item.data.langUrls.sk | cleanUrl | absUrl }}"/>
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>

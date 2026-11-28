@@ -3,11 +3,11 @@ bio:
   en: "Ing. arch. Viktor Krkoška, a graduate of the Faculty of Architecture and Design at the Slovak University of Technology (STU) in Bratislava, with a semester abroad at the École Nationale Supérieure d'Architecture de Lyon. From 9/2022 to 6/2026 he worked at Hantabal architekti, where he went through the entire project process — from concept through technical drawings and rendering to 3D-printing physical models and preparing client presentations."
 facts:
   - k: { sk: "vzdelanie", en: "education" }
-    v: { sk: "Bilingválne gymnázium Metodova · FAD STU Bratislava · ENSA Lyon", en: "Bilingválne gymnázium Metodova · FAD STU Bratislava · ENSA Lyon" }
+    v: { sk: "Bilingválne gymnázium Metodova · FAD STU Bratislava · ENSA Lyon", en: "Bilingual Grammar School Metodova · FAD STU Bratislava · ENSA Lyon" }
   - k: { sk: "prax", en: "experience" }
-    v: { sk: "Hantabal architekti, 9/2022-6/2026", en: "Hantabal architekti, 9/2022-6/2026" }
+    v: { sk: "Hantabal architekti, 9/2022 – 6/2026", en: "Hantabal architekti, 9/2022 – 6/2026" }
   - k: { sk: "jazyky", en: "languages" }
-    v: { sk: "SK, EN, FR", en: "SK, EN, FR" }
+    v: { sk: "SK, EN, FR", en: "Slovak, English, French" }
 skills:
   - name: { sk: "Komunikatívnosť", en: "Communication" }
     pct: 88
@@ -21,11 +21,11 @@ skills:
     pct: 60
   - name: { sk: "Vectorworks", en: "Vectorworks" }
     pct: 70
-  - name: { sk: "Microstation", en: "Microstation" }
+  - name: { sk: "MicroStation", en: "MicroStation" }
     pct: 70
-  - name: { sk: "Sketchup", en: "Sketchup" }
+  - name: { sk: "SketchUp", en: "SketchUp" }
     pct: 90
-  - name: { sk: "Rhinoceros 3d", en: "Rhinoceros 3D" }
+  - name: { sk: "Rhinoceros 3D", en: "Rhinoceros 3D" }
     pct: 80
   - name: { sk: "Twinmotion", en: "Twinmotion" }
     pct: 90

@@ -8,6 +8,7 @@ function navFor(lang) {
         atelier: "/en/atelier.html",
         kontakt: "/en/kontakt.html",
         founder: "/en/viktor-krkoska.html",
+        privacy: "/en/privacy.html",
       }
     : {
         home: "/index.html",
@@ -15,6 +16,7 @@ function navFor(lang) {
         atelier: "/atelier.html",
         kontakt: "/kontakt.html",
         founder: "/viktor-krkoska.html",
+        privacy: "/ochrana-udajov.html",
       };
 }
 

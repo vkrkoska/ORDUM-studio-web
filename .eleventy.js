@@ -16,9 +16,20 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/styles.css": "styles.css" });
   eleventyConfig.addPassthroughCopy({ "src/script.js": "script.js" });
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "src/fonts": "fonts" });
+  eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
+  eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/prace.html": "prace.html" });
   eleventyConfig.ignores.add("src/prace.html");
+
+  // canonical / hreflang / sitemap URLs use the clean form Netlify's Pretty URLs serves
+  // (/atelier, /en/, ...) on the production host
+  const SITE_URL = "https://www.ordum.sk";
+  eleventyConfig.addFilter("cleanUrl", (u) =>
+    (u || "/").replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "") || "/"
+  );
+  eleventyConfig.addFilter("absUrl", (u) => SITE_URL + u);
 
   eleventyConfig.addCollection("projects", () =>
     loadProjects().sort((a, b) => a.order - b.order)

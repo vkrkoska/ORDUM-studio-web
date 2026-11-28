@@ -3,11 +3,15 @@ pagination:
   data: collections.projectPages
   size: 1
   alias: pp
+  addAllPagesToCollections: true
 permalink: "{% if pp.locale == 'en' %}/en/project-{{ pp.project.number }}.html{% else %}/project-{{ pp.project.number }}.html{% endif %}"
 eleventyComputed:
   lang: "{{ pp.locale }}"
   title: "ORDUM studio — {{ pp.project.page_title[pp.locale] }}"
-  navActive: ""
+  navActive: "projekt"
+  description: "{{ pp.project.body[pp.locale][0] }}"
+  ogImage: "{{ pp.project.hero.image }}"
+  ogImageAlt: "{{ pp.project.hero.alt[pp.locale] }}"
   langUrls:
     sk: "/project-{{ pp.project.number }}.html"
     en: "/en/project-{{ pp.project.number }}.html"
@@ -60,7 +64,7 @@ layout: layouts/base.njk
 
   {% if project.drawings and project.drawings.length %}
   <div class="drawings">
-    <span class="section-label">{{ t.drawingsLabel }}</span>
+    <h2 class="section-label">{{ t.drawingsLabel }}</h2>
     {% for d in project.drawings %}
     <div class="drawing-item">
       <a href="{{ d.image }}" target="_blank" rel="noopener"><img src="{{ d.image }}" alt="{{ d.caption[locale] }}"></a>
@@ -72,7 +76,7 @@ layout: layouts/base.njk
 </div>
 
 <div class="project-nav">
-  <a href="{% if locale == 'en' %}/en/project-{{ pp.prev.number }}.html{% else %}/project-{{ pp.prev.number }}.html{% endif %}" class="pn-prev">{{ t.prevProject }}</a>
+  <a href="{% if locale == 'en' %}/en/project-{{ pp.prev.number }}.html{% else %}/project-{{ pp.prev.number }}.html{% endif %}" class="pn-prev" rel="prev"><span class="pn-label">← {{ t.prevLabel }}</span><span class="pn-title">{{ pp.prev[locale].title }}</span></a>
   <a href="{{ nav.prace }}" class="pn-index">{{ t.projectIndex }}</a>
-  <a href="{% if locale == 'en' %}/en/project-{{ pp.next.number }}.html{% else %}/project-{{ pp.next.number }}.html{% endif %}" class="pn-next">{{ t.nextProject }}</a>
+  <a href="{% if locale == 'en' %}/en/project-{{ pp.next.number }}.html{% else %}/project-{{ pp.next.number }}.html{% endif %}" class="pn-next" rel="next"><span class="pn-label">{{ t.nextLabel }} →</span><span class="pn-title">{{ pp.next[locale].title }}</span></a>
 </div>

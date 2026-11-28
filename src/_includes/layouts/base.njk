@@ -1,25 +1,49 @@
+{%- set _canon = page.url | cleanUrl | absUrl -%}
+{%- set _desc = (description or t.metaDescription) | striptags -%}
+{%- set _img = (ogImage or "/images/og-default.jpg") | absUrl -%}
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ title }}</title>
+<meta name="description" content="{{ _desc | truncate(158, false, '…') }}">
+{% if noindex %}<meta name="robots" content="noindex,follow">{% else %}<meta name="robots" content="index,follow,max-image-preview:large">{% endif %}
 <meta name="color-scheme" content="light only">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=21">
-<link rel="alternate" hreflang="sk" href="{{ langUrls.sk }}">
-<link rel="alternate" hreflang="en" href="{{ langUrls.en }}">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="{{ _canon }}">
+{%- if langUrls and not noindex %}
+<link rel="alternate" hreflang="sk" href="{{ langUrls.sk | cleanUrl | absUrl }}">
+<link rel="alternate" hreflang="en" href="{{ langUrls.en | cleanUrl | absUrl }}">
+<link rel="alternate" hreflang="x-default" href="{{ langUrls.sk | cleanUrl | absUrl }}">
+{%- endif %}
+<meta property="og:site_name" content="ORDUM studio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ _desc | truncate(200, false, '…') }}">
+<meta property="og:url" content="{{ _canon }}">
+<meta property="og:image" content="{{ _img }}">
+<meta property="og:image:alt" content="{{ ogImageAlt or title }}">
+<meta property="og:locale" content="{{ 'sk_SK' if lang == 'sk' else 'en_US' }}">
+<meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'sk' else 'sk_SK' }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=22">
+{% include "partials/jsonld.njk" %}
 </head>
 <body>
+<a class="skip-link" href="#main">{{ t.skipLink }}</a>
 
 {% include "partials/header.njk" %}
 
+<main id="main">
 {{ content | safe }}
+</main>
 
 {% include "partials/footer.njk" %}
 
-<script src="/script.js?v=12"></script>
+<script src="/script.js?v=13"></script>
 </body>
 </html>

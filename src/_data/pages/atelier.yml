@@ -40,6 +40,6 @@ facts:
   - k: { sk: "Zakladateľ", en: "Founder" }
     v: { sk: "Ing. arch. Viktor Krkoška", en: "Ing. arch. Viktor Krkoška" }
   - k: { sk: "Právna forma", en: "Legal form" }
-    v: { sk: "ORDUM studio, s.r.o.", en: "ORDUM studio, s.r.o." }
+    v: { sk: "spoločnosť s ručením obmedzeným (s. r. o.)", en: "limited liability company (s.r.o.)" }
   - k: { sk: "Status", en: "Status" }
     v: { sk: "k dispozícii", en: "available" }

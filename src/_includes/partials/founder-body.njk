@@ -2,7 +2,7 @@
   <a href="{{ nav.atelier }}" class="back-link">{{ t.backToAtelier }}</a>
 </div>
 
-<div class="page-head"><span class="mono grey">{{ t.founder }}</span></div>
+<div class="page-head"><h1 class="mono grey">{{ t.founder }}</h1></div>
 
 <section class="statement short">
   <div class="content">
@@ -18,7 +18,7 @@
 
 <div class="content">
   <div class="skills">
-    <span class="section-label">{{ t.skillsLabel }}</span>
+    <h2 class="section-label">{{ t.skillsLabel }}</h2>
 
     {% for s in pages['viktor-krkoska'].skills %}
     <div class="skill-row">
@@ -32,7 +32,7 @@
 
 <div class="content">
   <div class="photo-section">
-    <span class="section-label">{{ t.photoLabel }}</span>
+    <h2 class="section-label">{{ t.photoLabel }}</h2>
   <div class="photo-grid">
     {% for ph in pages['viktor-krkoska'].photos %}
     <a href="{{ ph.image }}"><img src="{{ ph.image }}" alt="{{ ph.alt[lang] }}"></a>

@@ -1,0 +1,9 @@
+<div class="page-head"><h1 class="mono grey">{{ pages.privacy.title[lang] }}</h1></div>
+
+<section class="statement short">
+  <div class="content">
+    {% for para in pages.privacy.body[lang] %}
+    <p>{{ para | replace("{company}", site.company) | replace("{seat}", site.seat) | replace("{ico}", site.ico) | replace("{email}", site.email) }}</p>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,16 @@
+title:
+  sk: "Ochrana osobných údajov"
+  en: "Privacy notice"
+body:
+  sk:
+    - "Prevádzkovateľom osobných údajov je {company}, {seat}, IČO {ico}."
+    - "Údaje, ktoré nám pošlete e-mailom (meno, e-mail, telefón, obsah správy), používame len na odpoveď na vašu požiadavku a na prípravu ponuky alebo zmluvy (čl. 6 ods. 1 písm. b) GDPR). Uchovávame ich, kým je to potrebné na tento účel; údaje z faktúr a zmlúv po dobu podľa účtovných a daňových predpisov."
+    - "Údaje neposkytujeme tretím stranám okrem účtovníka a poskytovateľov e-mailu a webhostingu."
+    - "Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a námietku, a právo podať sťažnosť Úradu na ochranu osobných údajov SR."
+    - "Kontakt: {email}."
+  en:
+    - "The controller of personal data is {company}, {seat}, Company ID (IČO) {ico}."
+    - "The data you send us by e-mail (name, e-mail, telephone, content of your message) is used only to reply to your enquiry and to prepare a quotation or contract (Art. 6(1)(b) GDPR). We keep it for as long as needed for this purpose; data from invoices and contracts is kept for the period required by accounting and tax law."
+    - "We do not pass data to third parties other than our accountant and our e-mail and web-hosting providers."
+    - "You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with the Office for Personal Data Protection of the Slovak Republic."
+    - "Contact: {email}."

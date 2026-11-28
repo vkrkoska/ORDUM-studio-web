@@ -13,7 +13,7 @@ Miller & Maranta, Christ & Gantenbein, fala atelier, caminada-architekten, studi
 - **Layout:** galéria grid na homepage + samostatné stránky pre jednotlivé projekty (multi-page, nie single-page)
 - **Farby:** fixná svetlá/biela schéma. **Dark mode je zámerne zamietnutý — nikdy ho nepridávaj.**
   Akcentová farba `#0011ff` sa používa ako výplň polí/prvkov, nie ako farebný text.
-- **Typografia:** iba Inter 400/700 + IBM Plex Mono 400. Žiadne ďalšie rezy ani písma.
+- **Typografia:** iba Inter (300/400/700/800). Žiadne ďalšie písma.
   Veľkostná škála je fixná cez CSS premenné.
 - **Detaily:**
   - Ľavý scroll progress indikátor: 10px od okraja, bez pozadia/tracku, iba výplň akcentovou farbou
@@ -21,16 +21,22 @@ Miller & Maranta, Christ & Gantenbein, fala atelier, caminada-architekten, studi
   - Číslovaný index projektov
 - **Obsah:** 8 vizualizácií naprieč 2 projektmi (kultúrne centrum, vínna pivnica/degustačka) — reálne thumbnaily
 
-## Štruktúra súborov
+## Štruktúra súborov (Eleventy + Decap CMS, nasadené na Netlify z vetvy `main`)
 ```
-index.html
-atelier.html
-kontakt.html
-project-0001.html ... project-0005.html
-styles.css
-script.js
-images/
+src/                 vstup Eleventy (šablóny *.njk, styles.css, script.js, images/, fonts/)
+src/_data/           obsah: projects/*.yml, pages/*.yml, site.yml (kontakt + firma), i18n.js
+src/_includes/       layouts/base.njk, partials/*.njk
+admin/               Decap CMS (config.yml) — obsah sa upravuje na /admin
+netlify.toml         build + hlavičky (bezpečnosť, cache)
+_site/               výstup buildu (negitovaný)
 ```
+Jazyky: SK na koreňových URL, EN pod `/en/`. Živý web: https://www.ordum.sk
+
+## Doplnené rozhodnutia (november 2026)
+- Písmo Inter (300/400/700/800) je self-hosted v `src/fonts/` — žiadne požiadavky na Google.
+- Na dotykových zariadeniach (`hover:none`) sa popis karty projektu zobrazuje pod obrázkom; hover prekrytie ostáva na desktope.
+- Právne údaje firmy (sídlo, IČO, DIČ, register) sú v `src/_data/site.yml` a v pätičke. IČ DPH sa neuvádza (firma nie je platiteľ). Nepoužívať „autorizovaný architekt“ (Viktor nie je v SKA).
+- Badge „Powered by Netlify“ ostáva (free plán, nedá sa vypnúť) — vedomé rozhodnutie.
 
 ## Princípy (drž sa ich)
 - Žiadne dekoratívne prvky, ak nemajú funkčné opodstatnenie
