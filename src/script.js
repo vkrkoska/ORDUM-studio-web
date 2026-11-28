@@ -76,6 +76,17 @@ const scrollTrack = document.createElement('div');
 scrollTrack.className = 'scroll-indicator';
 scrollTrack.innerHTML = '<div class="scroll-indicator-fill" id="scrollFill"><span class="scroll-thumb"></span></div>';
 document.body.appendChild(scrollTrack);
+// scroll handlers run at most once per frame (reads first, writes after), so scrolling never waits on them
+const scrollTasks = [];
+let scrollQueued = false;
+function onScrollFrame(fn){
+  scrollTasks.push(fn);
+}
+window.addEventListener('scroll', () => {
+  if(scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => { scrollQueued = false; scrollTasks.forEach(fn => fn()); });
+}, {passive:true});
 const scrollFill = document.getElementById('scrollFill');
 function updateScrollIndicator(){
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -83,7 +94,7 @@ function updateScrollIndicator(){
   scrollFill.style.height = pct + '%';
 }
 updateScrollIndicator();
-window.addEventListener('scroll', updateScrollIndicator, {passive:true});
+onScrollFrame(updateScrollIndicator);
 window.addEventListener('resize', updateScrollIndicator);
 
 // homepage only: "služby" only lights up in the nav once you've actually scrolled to that
@@ -98,7 +109,7 @@ if(sluzbyMarker && navSluzby){
     navSluzby.classList.toggle('active', sluzbyMarker.getBoundingClientRect().top <= Math.max(headerH + 1, window.innerHeight * 0.5));
   }
   updateSluzbyActive();
-  window.addEventListener('scroll', updateSluzbyActive, {passive:true});
+  onScrollFrame(updateSluzbyActive);
   window.addEventListener('resize', updateSluzbyActive);
 }
 
@@ -324,7 +335,7 @@ if(ctaBar){
     const read = max > 0 && window.scrollY / max > 0.5;
     ctaBar.classList.toggle('show', read && !gone && !nearFooter && !document.querySelector('dialog[open]'));
   };
-  window.addEventListener('scroll', update, {passive:true});
+  onScrollFrame(update);
   window.addEventListener('resize', update);
   if(footerEl && 'IntersectionObserver' in window){
     new IntersectionObserver((es) => { nearFooter = es[0].isIntersecting; update(); }).observe(footerEl);
@@ -352,6 +363,7 @@ if(serviceList){
       io.disconnect();
       serviceList.classList.remove('will-play');
       serviceList.classList.add('play');
+      setTimeout(() => serviceList.classList.remove('play'), 2200); // entry animation is over; leave no animation state behind
     }, {threshold: 0.2});
     io.observe(serviceList);
     setTimeout(() => serviceList.classList.remove('will-play'), 8000); // never leave rows hidden

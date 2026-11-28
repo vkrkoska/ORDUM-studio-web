@@ -666,11 +666,11 @@ html.nav-pill .navlinks a{position:relative; z-index:1;}
 .svc-more{background:none; border:0; padding:0; font-family:'Inter',sans-serif; color:var(--ink); cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
 .svc-more:hover{color:var(--accent);}
 .svc-more:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
-/* entry: hairlines draw in, content rises, one row after another (only when the list starts below the fold) */
+/* entry: each row rises while its hairline draws in, one row after another (only when the list starts below the fold) */
+.service-list.will-play .service{opacity:0;}
 .service-list.will-play .service::before{transform:scaleX(0);}
-.service-list.will-play .service > *{opacity:0;}
+.service-list.play .service{animation:ordumRise .6s var(--ease) backwards; animation-delay:calc(var(--i) * 80ms);}
 .service-list.play .service::before{animation:ordumDraw .8s var(--ease) backwards; animation-delay:calc(var(--i) * 80ms);}
-.service-list.play .service > *{animation:ordumRise .6s var(--ease) backwards; animation-delay:calc(var(--i) * 80ms + 140ms);}
 @keyframes ordumDraw{from{transform:scaleX(0);}}
 
 /* "pripravujeme" notification — small pop-over under the guide's row */
