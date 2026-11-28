@@ -487,31 +487,37 @@ picture{display:block;}
   opacity:0; visibility:hidden; transition:opacity .25s ease;
 }
 .lightbox.open{opacity:1; visibility:visible;}
+/* the stage fills the screen; when zoomed it scrolls, so the image can be panned at full size */
+.lightbox .lb-stage{position:absolute; inset:0; display:flex; overflow:hidden;}
+.lightbox.zoomed .lb-stage{overflow:auto; -webkit-overflow-scrolling:touch;}
 .lightbox .lb-img{
-  max-width:88vw; max-height:82vh; object-fit:contain; display:block;
+  margin:auto; max-width:88vw; max-height:82vh; object-fit:contain; display:block; cursor:zoom-in;
   transform:scale(0.94); transition:transform .3s cubic-bezier(.16,.8,.3,1);
 }
 .lightbox.open .lb-img{transform:scale(1);}
+.lightbox.zoomed .lb-img{max-width:none; max-height:none; cursor:zoom-out; transform:none; transition:none;}
 @media (prefers-reduced-motion: reduce){
   .lightbox .lb-img{transition:none;}
 }
-.lightbox .lb-close, .lightbox .lb-prev, .lightbox .lb-next{
-  position:absolute; background:none; border:none; color:var(--ink); cursor:pointer;
+.lightbox .lb-close, .lightbox .lb-zoom, .lightbox .lb-prev, .lightbox .lb-next{
+  position:absolute; z-index:2; background:rgba(255,255,255,0.7); border:none; color:var(--ink); cursor:pointer;
   transition:opacity .15s; opacity:0.85;
 }
-.lightbox .lb-close:hover, .lightbox .lb-prev:hover, .lightbox .lb-next:hover{opacity:1;}
+.lightbox .lb-close:hover, .lightbox .lb-zoom:hover, .lightbox .lb-prev:hover, .lightbox .lb-next:hover{opacity:1;}
 .lightbox .lb-close{top:18px; right:20px; font-size:1.3rem; padding:10px;}
+.lightbox .lb-zoom{top:18px; right:74px; font-size:1.3rem; line-height:1; padding:10px 14px;}
 .lightbox .lb-prev, .lightbox .lb-next{top:50%; transform:translateY(-50%); font-size:1.8rem; padding:14px 18px;}
 .lightbox .lb-prev{left:4px;}
 .lightbox .lb-next{right:4px;}
 .lightbox .lb-caption{
-  position:absolute; bottom:22px; left:0; right:0; text-align:center;
+  position:absolute; z-index:2; bottom:22px; left:0; right:0; text-align:center; pointer-events:none;
   font-family:'Inter', sans-serif; font-weight:300; font-size:var(--fs-2xs); color:var(--grey);
   padding:0 64px;
 }
 @media (max-width:640px){
   .lightbox .lb-prev, .lightbox .lb-next{font-size:1.3rem; padding:10px 12px;}
   .lightbox .lb-caption{font-size:0.68rem; padding:0 48px;}
+  .lightbox .lb-zoom{right:64px;}
 }
 
 /* shared section label — light eyebrow, used above drawings/skills/principles/photo-grid */

@@ -5,8 +5,8 @@ document.documentElement.classList.add('js-enabled');
 // (page content is already localized server-side by Eleventy — this only covers JS-authored text)
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'sk';
 const STR = {
-  sk: { close: 'Zavrieť', prevImg: 'Predchádzajúci obrázok', nextImg: 'Nasledujúci obrázok', viewer: 'Prehliadač obrázkov' },
-  en: { close: 'Close', prevImg: 'Previous image', nextImg: 'Next image', viewer: 'Image viewer' },
+  sk: { close: 'Zavrieť', zoomIn: 'Zväčšiť obrázok', zoomOut: 'Zmenšiť obrázok', prevImg: 'Predchádzajúci obrázok', nextImg: 'Nasledujúci obrázok', viewer: 'Prehliadač obrázkov' },
+  en: { close: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out', prevImg: 'Previous image', nextImg: 'Next image', viewer: 'Image viewer' },
 }[LANG];
 
 // measure the real header/footer height instead of guessing it in CSS — keeps the scroll
@@ -79,9 +79,10 @@ if(lbLinks.length){
   lbOverlay.setAttribute('aria-modal', 'true');
   lbOverlay.setAttribute('aria-label', STR.viewer);
   lbOverlay.innerHTML =
+    '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
     '<button class="lb-close" aria-label="' + STR.close + '">✕</button>' +
+    '<button class="lb-zoom" aria-label="' + STR.zoomIn + '">+</button>' +
     '<button class="lb-prev" aria-label="' + STR.prevImg + '">←</button>' +
-    '<img class="lb-img" alt="">' +
     '<button class="lb-next" aria-label="' + STR.nextImg + '">→</button>' +
     '<div class="lb-caption" aria-live="polite"></div>';
   document.body.appendChild(lbOverlay);
@@ -89,6 +90,20 @@ if(lbLinks.length){
   const lbImg = lbOverlay.querySelector('.lb-img');
   const lbCaption = lbOverlay.querySelector('.lb-caption');
   const lbCloseBtn = lbOverlay.querySelector('.lb-close');
+  const lbStage = lbOverlay.querySelector('.lb-stage');
+  const lbZoomBtn = lbOverlay.querySelector('.lb-zoom');
+
+  // zoom: toggles between "fit to screen" and the image's own pixel size (pan by scrolling/dragging)
+  function lbSetZoom(on){
+    lbOverlay.classList.toggle('zoomed', on);
+    lbZoomBtn.textContent = on ? '−' : '+';
+    lbZoomBtn.setAttribute('aria-label', on ? STR.zoomOut : STR.zoomIn);
+    if(on){
+      // start the zoomed view centred on the picture
+      lbStage.scrollLeft = (lbStage.scrollWidth - lbStage.clientWidth) / 2;
+      lbStage.scrollTop = (lbStage.scrollHeight - lbStage.clientHeight) / 2;
+    }
+  }
   let lbIndex = 0;
   let lbOpener = null;
 
@@ -98,6 +113,7 @@ if(lbLinks.length){
     img.src = link.getAttribute('href');
   }
   function lbShow(i){
+    lbSetZoom(false);
     lbIndex = (i + lbLinks.length) % lbLinks.length;
     const link = lbLinks[lbIndex];
     const alt = link.querySelector('img')?.alt || '';
@@ -115,6 +131,7 @@ if(lbLinks.length){
     lbCloseBtn.focus();
   }
   function lbClose(){
+    lbSetZoom(false);
     lbOverlay.classList.remove('open');
     document.body.style.overflow = '';
     if(lbOpener) lbOpener.focus();
@@ -130,13 +147,22 @@ if(lbLinks.length){
   lbCloseBtn.addEventListener('click', lbClose);
   lbOverlay.querySelector('.lb-prev').addEventListener('click', () => lbShow(lbIndex - 1));
   lbOverlay.querySelector('.lb-next').addEventListener('click', () => lbShow(lbIndex + 1));
-  lbOverlay.addEventListener('click', (e) => { if(e.target === lbOverlay) lbClose(); });
+  lbZoomBtn.addEventListener('click', () => lbSetZoom(!lbOverlay.classList.contains('zoomed')));
+  // a click on the picture zooms; a click on the empty area closes (or zooms back out)
+  lbImg.addEventListener('click', () => lbSetZoom(!lbOverlay.classList.contains('zoomed')));
+  lbOverlay.addEventListener('click', (e) => {
+    if(e.target === lbOverlay || e.target === lbStage){
+      if(lbOverlay.classList.contains('zoomed')) lbSetZoom(false); else lbClose();
+    }
+  });
 
   document.addEventListener('keydown', (e) => {
     if(!lbOverlay.classList.contains('open')) return;
     if(e.key === 'Escape') lbClose();
     if(e.key === 'ArrowLeft') lbShow(lbIndex - 1);
     if(e.key === 'ArrowRight') lbShow(lbIndex + 1);
+    if(e.key === '+' || e.key === '=') lbSetZoom(true);
+    if(e.key === '-') lbSetZoom(false);
     if(e.key === 'Tab'){
       // keep keyboard focus inside the viewer while it is open
       const f = Array.from(lbOverlay.querySelectorAll('button'));
@@ -154,6 +180,7 @@ if(lbLinks.length){
   }, {passive:true});
   lbOverlay.addEventListener('touchend', (e) => {
     if(lbTouchX === null) return;
+    if(lbOverlay.classList.contains('zoomed')){ lbTouchX = null; return; } // panning, not swiping
     const dx = e.changedTouches[0].clientX - lbTouchX;
     const dy = e.changedTouches[0].clientY - lbTouchY;
     lbTouchX = null;
