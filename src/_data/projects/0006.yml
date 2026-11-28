@@ -32,6 +32,8 @@ meta_rows:
     value: { sk: "Revitalizácia — polyfunkčný objekt", en: "Renovation — mixed-use building" }
   - label: { sk: "Status", en: "Status" }
     value: { sk: "Štúdia", en: "Study" }
+  - label: { sk: "Rola", en: "Role" }
+    value: { sk: "Autor projektu", en: "Author" }
 body:
   sk:
     - "Predmetom zadania bola konverzia Domu odievania na Námestí SNP — postmodernej stavby architekta Jána Bahnu, situovanej v prieluke medzi objektom Brouk a babka a historickou budovou banky — ktorý sa v súčasnosti rekonštruuje. Návrh ponúka odlišný prístup k jeho premene, no zachováva jeho charakteristický rukopis: 45° zalomenie severnej fasády a štyri vertikálne moduly prečnievajúce do námestia."

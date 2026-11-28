@@ -45,11 +45,13 @@ meta_rows:
       sk: Verejné — školský projekt
       en: Public — school project
   - label:
-      sk: Vedúci práce
-      en: Supervisor
+      sk: Ateliér
+      en: Studio
     value:
       sk: Vertikálny ateliér Alexy/Bogár
       en: Vertical studio – Alexy/Bogár
+  - label: { sk: "Rola", en: "Role" }
+    value: { sk: "Autor projektu", en: "Author" }
 body:
   sk:
     - Zalesnený svah nad Pezinkom, obklopený vinohradmi, bez akejkoľvek okolitej

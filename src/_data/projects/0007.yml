@@ -34,6 +34,8 @@ meta_rows:
     value: { sk: "Ing. arch. Eva Kusendová", en: "Ing. arch. Eva Kusendová" }
   - label: { sk: "Status", en: "Status" }
     value: { sk: "Štúdia", en: "Study" }
+  - label: { sk: "Rola", en: "Role" }
+    value: { sk: "Autor projektu", en: "Author" }
 body:
   sk:
     - "Areál Zimného prístavu v Bratislave, konkrétne konverzia Lodnej haly situovanej v tesnej blízkosti Mosta Apollo. Napriek tomu, že ide o národnú kultúrnu pamiatku na významnej kompozičnej osi Pribinovej ulice, je objekt pre okoloidúcich takmer neviditeľný. Návrh preto v prvom rade zvýrazňuje jeho polohu a pracuje s dominantnými kompozičnými osami mesta v prospech celého areálu."

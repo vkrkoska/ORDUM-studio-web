@@ -32,6 +32,8 @@ meta_rows:
     value: { sk: "Škola / internát — školský projekt", en: "School / dormitory — school project" }
   - label: { sk: "Ocenenie", en: "Award" }
     value: { sk: "2. odmena — súťaž XELLA", en: "2nd prize — XELLA competition" }
+  - label: { sk: "Rola", en: "Role" }
+    value: { sk: "Autor projektu", en: "Author" }
 body:
   sk:
     - "Areálový komplex gymnázia z 60. rokov pri Trnavskom mýte. Cieľom návrhu je posunúť areál z úrovne bežnej bratislavskej školy na úroveň mestského kampusu 21. storočia a sprístupniť ho verejnosti — s dôrazom na celodenné fungovanie, debarierizáciu a lepšiu sociálnu interakciu medzi žiakmi a okolím."

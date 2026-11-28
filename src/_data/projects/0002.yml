@@ -26,12 +26,14 @@ hero:
 meta_rows:
   - label: { sk: "Miesto", en: "Location" }
     value: { sk: "Bratislava, SK", en: "Bratislava, Slovakia" }
-  - label: { sk: "Stupeň", en: "Degree" }
+  - label: { sk: "Ateliér", en: "Studio" }
     value: { sk: "Vertikálny ateliér Jančok/Janák", en: "Vertical studio – Jančok/Janák" }
   - label: { sk: "Typ", en: "Type" }
     value: { sk: "Revitalizácia — školský projekt", en: "Renovation — school project" }
   - label: { sk: "Status", en: "Status" }
     value: { sk: "Štúdia", en: "Study" }
+  - label: { sk: "Rola", en: "Role" }
+    value: { sk: "Autor projektu", en: "Author" }
 body:
   sk:
     - "Transformácia bývalej predajne OBI na Bajkalskej ulici — pôvodne Baumax od architektov Škandíka a Spáčila (2001–2003) — z monofunkčného boxu na flexibilný polyfunkčný priestor s výrazným verejným charakterom."

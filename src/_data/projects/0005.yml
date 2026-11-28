@@ -32,6 +32,8 @@ meta_rows:
     value: { sk: "Revitalizácia — verejná knižnica", en: "Renovation — public library" }
   - label: { sk: "Status", en: "Status" }
     value: { sk: "Štúdia", en: "Study" }
+  - label: { sk: "Rola", en: "Role" }
+    value: { sk: "Autor projektu", en: "Author" }
 body:
   sk:
     - "Cieľom návrhu bolo revitalizovať a funkčne preriešiť interiér Karloveskej knižnice — zatraktívniť priestor pre širokú verejnosť naprieč vekovými skupinami. Pôvodný stav netrpel ani tak zastaraným vybavením, ako chybnou priestorovou koncepciou: neusporiadanou, preplnenou mobiliárom a knižnicami, a preto nefunkčnou a neatraktívnou."

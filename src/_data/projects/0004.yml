@@ -30,8 +30,10 @@ meta_rows:
     value: { sk: "Ing. arch. Martin Kusý st.", en: "Ing. arch. Martin Kusý Sr." }
   - label: { sk: "Typ", en: "Type" }
     value: { sk: "Kultúra / komunita — diplomová práca", en: "Culture / community — master's thesis" }
-  - label: { sk: "Status", en: "Status" }
+  - label: { sk: "Škola / rok", en: "School / year" }
     value: { sk: "FAD STU 2025/26", en: "FAD STU 2025/26" }
+  - label: { sk: "Rola", en: "Role" }
+    value: { sk: "Autor projektu", en: "Author" }
 body:
   sk:
     - "Transformácia a dostavba areálu Domu kultúry Ružinov, navrhnutého architektami Brezom a Malovaným, v mestskej časti Ružinov — jednej z najvýznamnejších sídliskových štruktúr Bratislavy. Územie definujú Ružinovská radiála zo severu, Tomášikova ulica zo západu a pešia trasa z parku Andreja Hlinku, na ktorú návrh nadväzuje."
