@@ -93,19 +93,26 @@ if(lbLinks.length){
   const lbStage = lbOverlay.querySelector('.lb-stage');
   const lbZoomBtn = lbOverlay.querySelector('.lb-zoom');
 
-  // zoom: toggles between "fit to screen" and the image's own pixel size (pan by scrolling/dragging)
-  function lbSetZoom(on){
+  // zoom: toggles between "fit to screen" and the image's own pixel size.
+  // Zooming with a click keeps the clicked point under the cursor; the button/keyboard zoom centres.
+  // When zoomed the picture can be panned (drag with the mouse, scroll/trackpad, or a finger).
+  function lbSetZoom(on, px, py){
+    const was = lbOverlay.classList.contains('zoomed');
+    let fx = 0.5, fy = 0.5, sx = lbStage.clientWidth / 2, sy = lbStage.clientHeight / 2;
+    if(on && !was && px !== undefined){
+      const r = lbImg.getBoundingClientRect();
+      const sr = lbStage.getBoundingClientRect();
+      fx = (px - r.left) / r.width; fy = (py - r.top) / r.height;
+      sx = px - sr.left; sy = py - sr.top;
+    }
     lbOverlay.classList.toggle('zoomed', on);
     lbZoomBtn.textContent = on ? '−' : '+';
     lbZoomBtn.setAttribute('aria-label', on ? STR.zoomOut : STR.zoomIn);
-    if(on){
-      // start the zoomed view centred on the picture
-      lbStage.scrollLeft = (lbStage.scrollWidth - lbStage.clientWidth) / 2;
-      lbStage.scrollTop = (lbStage.scrollHeight - lbStage.clientHeight) / 2;
+    if(on && !was){
+      lbStage.scrollLeft = fx * lbImg.offsetWidth - sx;
+      lbStage.scrollTop = fy * lbImg.offsetHeight - sy;
     }
   }
-  let lbIndex = 0;
-  let lbOpener = null;
 
   function lbPreload(i){
     const link = lbLinks[(i + lbLinks.length) % lbLinks.length];
@@ -148,9 +155,40 @@ if(lbLinks.length){
   lbOverlay.querySelector('.lb-prev').addEventListener('click', () => lbShow(lbIndex - 1));
   lbOverlay.querySelector('.lb-next').addEventListener('click', () => lbShow(lbIndex + 1));
   lbZoomBtn.addEventListener('click', () => lbSetZoom(!lbOverlay.classList.contains('zoomed')));
+
+  // drag-to-pan with the mouse while zoomed (touch uses the browser's native scrolling)
+  let lbDrag = null, lbSuppressClick = false;
+  lbImg.draggable = false;
+  lbStage.addEventListener('pointerdown', (e) => {
+    if(e.pointerType !== 'mouse' || e.button !== 0 || !lbOverlay.classList.contains('zoomed')) return;
+    lbDrag = { x: e.clientX, y: e.clientY, sl: lbStage.scrollLeft, st: lbStage.scrollTop, moved: false };
+    lbStage.setPointerCapture(e.pointerId);
+    lbOverlay.classList.add('dragging');
+  });
+  lbStage.addEventListener('pointermove', (e) => {
+    if(!lbDrag) return;
+    const dx = e.clientX - lbDrag.x, dy = e.clientY - lbDrag.y;
+    if(Math.abs(dx) + Math.abs(dy) > 4) lbDrag.moved = true;
+    lbStage.scrollLeft = lbDrag.sl - dx;
+    lbStage.scrollTop = lbDrag.st - dy;
+  });
+  const lbEndDrag = () => {
+    if(!lbDrag) return;
+    // a drag must not count as a click (which would zoom back out)
+    if(lbDrag.moved){ lbSuppressClick = true; setTimeout(() => { lbSuppressClick = false; }, 0); }
+    lbDrag = null;
+    lbOverlay.classList.remove('dragging');
+  };
+  lbStage.addEventListener('pointerup', lbEndDrag);
+  lbStage.addEventListener('pointercancel', lbEndDrag);
+
   // a click on the picture zooms; a click on the empty area closes (or zooms back out)
-  lbImg.addEventListener('click', () => lbSetZoom(!lbOverlay.classList.contains('zoomed')));
+  lbImg.addEventListener('click', (e) => {
+    if(lbSuppressClick) return;
+    lbSetZoom(!lbOverlay.classList.contains('zoomed'), e.clientX, e.clientY);
+  });
   lbOverlay.addEventListener('click', (e) => {
+    if(lbSuppressClick) return;
     if(e.target === lbOverlay || e.target === lbStage){
       if(lbOverlay.classList.contains('zoomed')) lbSetZoom(false); else lbClose();
     }
