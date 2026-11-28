@@ -535,7 +535,12 @@ html.nav-pill .navlinks a{position:relative; z-index:1;}
 .detail-meta .k{color:var(--grey); display:block; margin-bottom:4px; font-weight:300;}
 @media (max-width:900px){
   .detail-head-grid{grid-template-columns:1fr; gap:28px;}
-  .detail-thumb{order:-1;}
+  /* phone: title first (it stays on the first screen), then the picture, then facts and text */
+  .detail-head-text{display:contents;}
+  .detail-head-text > div:first-child{order:1;}
+  .detail-thumb{order:2;}
+  .detail-meta{order:3;}
+  .detail-desc{order:4;}
 }
 
 /* PROJECT GALLERY — masonry, generous white space ("mäso"), images keep their own composition
@@ -727,7 +732,6 @@ html.nav-pill .navlinks a{position:relative; z-index:1;}
 .services-cta p{font-size:var(--fs-sm); max-width:46ch;}
 @media (max-width:820px){
   .service{grid-template-columns:1fr; row-gap:8px;}
-  .service .snum{margin-left:0;}
 }
 
 /* CV button + optional portrait on the founder profile */
@@ -812,4 +816,19 @@ main:focus{outline:none;}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto;}
   *,*::before,*::after{animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important;}
+}
+
+
+/* TAP TARGETS — small text links get enough height to hit (24px min, ~40px on touch screens) */
+.wordmark{padding:3px 0;}
+.navlang a{padding:2px 5px;}
+.footer-line a{padding:5px 0;}
+.back-link{padding:5px 0;}
+.svc-more, .service .sbody a, .copy-btn{padding-block:5px;}
+.sactions{gap:0 22px; margin-top:6px;}
+@media (pointer:coarse){
+  .footer-line a, .back-link{padding-block:10px;}
+  .svc-more, .service .sbody a, .copy-btn{padding-block:11px;}
+  .navlang a{padding:6px 7px;}
+  .wordmark{padding:6px 0;}
 }

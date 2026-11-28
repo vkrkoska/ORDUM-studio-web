@@ -622,6 +622,8 @@ if(contactForm && contactDialog){
     if(type){ const r = typeRadios.find(x => x.value === type); if(r) r.checked = true; }
     syncExtras();
     openDialog(contactDialog, opener);
+    // with a mouse and keyboard, start typing right away (on phones this would pop the keyboard up over the form)
+    if(window.matchMedia('(pointer:fine)').matches) setTimeout(() => { const n = document.getElementById('f-name'); if(n && !n.value) n.focus({preventScroll:true}); }, 320);
   }
   window.openContact = openContact;
   document.querySelectorAll('[data-open-contact]').forEach(b => b.addEventListener('click', (e) => {
