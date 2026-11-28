@@ -1,0 +1,17 @@
+<div class="proj-grid" id="list">
+{% for p in collections.projects %}
+{% set L = p[lang] %}
+    <a href="{% if lang == 'en' %}/en/project-{{ p.number }}.html{% else %}/project-{{ p.number }}.html{% endif %}" class="proj-card" data-cat="{{ p.category }}" data-search="{{ L.search }}" aria-label="{{ p.number }} — {{ L.title }}, {{ L.place }}">
+      <div class="proj-thumb">
+        {% img p.thumbnail.image, p.thumbnail.alt[lang], "(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" %}
+        <div class="thumb-tint"></div>
+        <div class="thumb-info">
+          <span class="num">{{ p.number }}</span>
+          <span class="ptitle">{{ L.title }}</span>
+          <span class="place">{{ L.place }}</span>
+          <span class="ptag">{{ L.tag }}</span>
+        </div>
+      </div>
+    </a>
+{% endfor %}
+  </div>

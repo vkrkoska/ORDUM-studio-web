@@ -4,7 +4,8 @@ function navFor(lang) {
   return lang === "en"
     ? {
         home: "/en/index.html",
-        prace: "/en/index.html#prace",
+        sluzby: "/en/index.html#sluzby",
+        thanks: "/en/thanks.html",
         atelier: "/en/atelier.html",
         kontakt: "/en/kontakt.html",
         founder: "/en/viktor-krkoska.html",
@@ -12,7 +13,8 @@ function navFor(lang) {
       }
     : {
         home: "/index.html",
-        prace: "/index.html#prace",
+        sluzby: "/index.html#sluzby",
+        thanks: "/dakujeme.html",
         atelier: "/atelier.html",
         kontakt: "/kontakt.html",
         founder: "/viktor-krkoska.html",

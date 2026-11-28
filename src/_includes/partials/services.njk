@@ -1,0 +1,23 @@
+<div id="sluzby"></div>
+
+<section class="services">
+  <div class="content">
+    <h2 class="section-label">{{ pages.services.title[lang] }}</h2>
+    <div class="service-list">
+      {% for it in pages.services.items %}
+      <div class="service">
+        <span class="snum">0{{ loop.index }}</span>
+        <h3>{{ it.title[lang] }}{% if it.status and it.status[lang] %} <span class="sstatus">{{ it.status[lang] }}</span>{% endif %}</h3>
+        <div class="sbody">
+          <p>{{ it.text[lang] }}</p>
+          {% if it.link and it.link.url %}<a class="inline-link" href="{{ it.link.url[lang] }}">{{ it.link.label[lang] }}</a>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="services-cta">
+      <p>{{ pages.services.cta[lang] }}</p>
+      <a href="{{ nav.kontakt }}" class="btn-accent">{{ t.ctaWrite }}</a>
+    </div>
+  </div>
+</section>

@@ -22,7 +22,7 @@ layout: layouts/base.njk
 {% set L = project[locale] %}
 
 <div class="content">
-  <a href="{{ nav.prace }}" class="back-link">{{ t.backToIndex }}</a>
+  <a href="{{ nav.founder }}#projekty" class="back-link">{{ t.backToIndex }}</a>
 
   <div class="detail-head-grid">
     <div class="detail-head-text">
@@ -77,6 +77,6 @@ layout: layouts/base.njk
 
 <div class="project-nav">
   <a href="{% if locale == 'en' %}/en/project-{{ pp.prev.number }}.html{% else %}/project-{{ pp.prev.number }}.html{% endif %}" class="pn-prev" rel="prev"><span class="pn-label">← {{ t.prevLabel }}</span><span class="pn-title">{{ pp.prev[locale].title }}</span></a>
-  <a href="{{ nav.prace }}" class="pn-index">{{ t.projectIndex }}</a>
+  <a href="{{ nav.founder }}#projekty" class="pn-index">{{ t.projectIndex }}</a>
   <a href="{% if locale == 'en' %}/en/project-{{ pp.next.number }}.html{% else %}/project-{{ pp.next.number }}.html{% endif %}" class="pn-next" rel="next"><span class="pn-label">{{ t.nextLabel }} →</span><span class="pn-title">{{ pp.next[locale].title }}</span></a>
 </div>

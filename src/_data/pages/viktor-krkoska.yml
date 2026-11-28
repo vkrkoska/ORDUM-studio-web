@@ -1,40 +1,26 @@
+portrait: ""
+cv_pdf: ""
 bio:
-  sk: "Ing. arch. Viktor Krkoška, absolvent Fakulty architektúry a dizajnu STU v Bratislave so semestrálnym pobytom na École Nationale Supérieure d'Architecture de Lyon. Od 9/2022 do 6/2026 pôsobil v ateliéri Hantabal architekti, kde prešiel celým procesom projektu — od konceptu cez technické výkresy a rendering až po 3D tlač fyzických modelov a prípravu prezentácií pre klienta."
-  en: "Ing. arch. Viktor Krkoška, a graduate of the Faculty of Architecture and Design at the Slovak University of Technology (STU) in Bratislava, with a semester abroad at the École Nationale Supérieure d'Architecture de Lyon. From 9/2022 to 6/2026 he worked at Hantabal architekti, where he went through the entire project process — from concept through technical drawings and rendering to 3D-printing physical models and preparing client presentations."
+  sk: "Ing. arch. Viktor Krkoška, absolvent Fakulty architektúry a dizajnu STU v Bratislave so semestrálnym pobytom na École Nationale Supérieure d'Architecture de Lyon. Od 9/2022 do 6/2026 pôsobil v ateliéri Hantabal architekti, kde prešiel celým procesom projektu — od konceptu cez technické výkresy a rendering až po 3D tlač fyzických modelov a prípravu prezentácií pre klienta. V súčasnosti spolupracuje s A. K. Csanda-Piterka v Nitre."
+  en: "Ing. arch. Viktor Krkoška, a graduate of the Faculty of Architecture and Design at the Slovak University of Technology (STU) in Bratislava, with a semester abroad at the École Nationale Supérieure d'Architecture de Lyon. From 9/2022 to 6/2026 he worked at Hantabal architekti, where he went through the entire project process — from concept through technical drawings and rendering to 3D-printing physical models and preparing client presentations. He currently collaborates with A. K. Csanda-Piterka in Nitra."
 facts:
   - k: { sk: "vzdelanie", en: "education" }
     v: { sk: "Bilingválne gymnázium Metodova · FAD STU Bratislava · ENSA Lyon", en: "Bilingual Grammar School Metodova · FAD STU Bratislava · ENSA Lyon" }
   - k: { sk: "prax", en: "experience" }
-    v: { sk: "Hantabal architekti, 9/2022 – 6/2026", en: "Hantabal architekti, 9/2022 – 6/2026" }
+    v: { sk: "Hantabal architekti, 9/2022 – 6/2026 · spolupráca s A. K. Csanda-Piterka, Nitra (súčasnosť)", en: "Hantabal architekti, 9/2022 – 6/2026 · collaboration with A. K. Csanda-Piterka, Nitra (current)" }
   - k: { sk: "jazyky", en: "languages" }
     v: { sk: "SK, EN, FR", en: "Slovak, English, French" }
 skills:
-  - name: { sk: "Komunikatívnosť", en: "Communication" }
-    pct: 88
-  - name: { sk: "Kreativita", en: "Creativity" }
-    pct: 88
   - name: { sk: "ArchiCAD", en: "ArchiCAD" }
-    pct: 90
   - name: { sk: "AutoCAD", en: "AutoCAD" }
-    pct: 60
   - name: { sk: "Revit", en: "Revit" }
-    pct: 60
   - name: { sk: "Vectorworks", en: "Vectorworks" }
-    pct: 70
   - name: { sk: "MicroStation", en: "MicroStation" }
-    pct: 70
   - name: { sk: "SketchUp", en: "SketchUp" }
-    pct: 90
   - name: { sk: "Rhinoceros 3D", en: "Rhinoceros 3D" }
-    pct: 80
   - name: { sk: "Twinmotion", en: "Twinmotion" }
-    pct: 90
   - name: { sk: "D5 Render", en: "D5 Render" }
-    pct: 90
   - name: { sk: "Affinity/Adobe suite", en: "Affinity/Adobe suite" }
-    pct: 90
-  - name: { sk: "Fotografia", en: "Photography" }
-    pct: 90
 photos:
   - image: /images/hobby-centre-pompidou.jpg
     alt: { sk: "Centre Pompidou, Paríž — exteriérové eskalátory", en: "Centre Pompidou, Paris — exterior escalators" }

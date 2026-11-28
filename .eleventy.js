@@ -24,6 +24,8 @@ module.exports = async function (eleventyConfig) {
   // originals are NOT published — every image is resized/re-encoded by the "img" shortcode below
   eleventyConfig.addPassthroughCopy({ "src/images/og-default.jpg": "images/og-default.jpg" });
   eleventyConfig.addPassthroughCopy({ "src/fonts": "fonts" });
+  // PDFs uploaded through the CMS (e.g. the CV) go into src/images and are published as-is
+  eleventyConfig.addPassthroughCopy({ "src/images/*.pdf": "images" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "admin": "admin" });

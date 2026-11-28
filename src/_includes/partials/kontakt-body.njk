@@ -1,17 +1,77 @@
+{% set f = t.form %}
 <div class="page-head"><h1 class="mono grey">{{ t.kontakt }}</h1></div>
 
-<section class="contact-fill">
-  <div class="content contact-big">
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-    <a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>
+<section class="contact">
+  <div class="content contact-grid">
+    <div class="contact-direct">
+      <a href="mailto:{{ site.email }}" class="contact-link">{{ site.email }}</a>
+      <a href="tel:{{ site.phone_href }}" class="contact-link">{{ site.phone }}</a>
+      <div class="contact-instagram">
+        <a href="{{ site.instagram_url }}" target="_blank" rel="noopener" class="btn-accent">{{ t.instagram }}</a>
+      </div>
+    </div>
+
+    <div class="contact-formwrap">
+      <form id="contactForm" class="contact-form" name="kontakt" method="POST" action="{{ nav.thanks }}"
+            data-netlify="true" data-netlify-honeypot="bot-field" novalidate
+            data-err-required="{{ f.errRequired }}" data-err-email="{{ f.errEmail }}" data-err-type="{{ f.errType }}"
+            data-err-consent="{{ f.errConsent }}" data-err-send="{{ f.errSend }}" data-sending="{{ f.sending }}"
+            data-mail="{{ site.email }}">
+        <input type="hidden" name="form-name" value="kontakt">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <p class="hp" aria-hidden="true"><label>Neplňte toto pole <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="field">
+          <label for="f-name">{{ f.name }}</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <span class="ferr" id="f-name-err" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="f-email">{{ f.email }}</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+          <span class="ferr" id="f-email-err" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="f-type">{{ f.type }}</label>
+          <select id="f-type" name="type" required aria-describedby="f-type-err">
+            <option value="">{{ f.typePlaceholder }}</option>
+            {% for ty in f.types %}<option value="{{ ty.v }}">{{ ty.l }}</option>{% endfor %}
+          </select>
+          <span class="ferr" id="f-type-err" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="f-message">{{ f.message }}</label>
+          <textarea id="f-message" name="message" rows="6" required aria-describedby="f-message-hint f-message-err"></textarea>
+          <span class="fhint" id="f-message-hint">{{ f.messageHint }}</span>
+          <span class="ferr" id="f-message-err" hidden></span>
+        </div>
+
+        <div class="field field-check">
+          <label class="check">
+            <input id="f-consent" name="consent" type="checkbox" value="yes" required aria-describedby="f-consent-err">
+            <span>{{ f.consentBefore }}<a class="inline-link" href="{{ nav.privacy }}" target="_blank" rel="noopener">{{ f.consentLink }}</a>{{ f.consentAfter }}</span>
+          </label>
+          <span class="ferr" id="f-consent-err" hidden></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-accent" id="f-submit">{{ f.submit }}</button>
+          <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="form-success" id="formSuccess" tabindex="-1" hidden>
+        <h2>{{ f.successTitle }}</h2>
+        <p>{{ f.successText }}</p>
+      </div>
+    </div>
   </div>
 
-  <div class="contact-instagram">
-    <a href="{{ site.instagram_url }}" target="_blank" rel="noopener" class="btn-accent">{{ t.instagram }}</a>
-  </div>
-
-  <div class="content contact-address">
-    <div>{{ site.company }}</div>
+  <div class="content contact-company">
+    <div class="company-name">{{ site.company }}</div>
     <div>{{ site.seat }}</div>
     <div>{{ t.labelIco }}: {{ site.ico }}{% if site.dic %} · {{ t.labelDic }}: {{ site.dic }}{% endif %}</div>
     <div>{{ site.register[lang] }}</div>

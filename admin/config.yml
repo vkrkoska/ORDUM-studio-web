@@ -220,6 +220,64 @@ collections:
             fields:
               - { label: Slovensky, name: sk, widget: list, field: { label: Odsek, name: paragraph, widget: text } }
               - { label: Anglicky, name: en, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+      - name: services
+        label: "Služby (úvodná stránka)"
+        file: src/_data/pages/services.yml
+        fields:
+          - label: Nadpis sekcie
+            name: title
+            widget: object
+            fields:
+              - { label: Slovensky, name: sk, widget: string }
+              - { label: Anglicky, name: en, widget: string }
+          - label: Služby
+            name: items
+            widget: list
+            summary: "{{title.sk}}"
+            fields:
+              - label: Názov
+                name: title
+                widget: object
+                fields:
+                  - { label: Slovensky, name: sk, widget: string }
+                  - { label: Anglicky, name: en, widget: string }
+              - label: Popis
+                name: text
+                widget: object
+                fields:
+                  - { label: Slovensky, name: sk, widget: text }
+                  - { label: Anglicky, name: en, widget: text }
+              - label: "Štítok (napr. „pripravujeme“) — voliteľné"
+                name: status
+                widget: object
+                required: false
+                fields:
+                  - { label: Slovensky, name: sk, widget: string, required: false }
+                  - { label: Anglicky, name: en, widget: string, required: false }
+              - label: Odkaz (voliteľné)
+                name: link
+                widget: object
+                required: false
+                fields:
+                  - label: Text odkazu
+                    name: label
+                    widget: object
+                    fields:
+                      - { label: Slovensky, name: sk, widget: string, required: false }
+                      - { label: Anglicky, name: en, widget: string, required: false }
+                  - label: Adresa odkazu
+                    name: url
+                    widget: object
+                    hint: "Napr. /viktor-krkoska.html#foto (SK) a /en/viktor-krkoska.html#foto (EN)."
+                    fields:
+                      - { label: Slovensky, name: sk, widget: string, required: false }
+                      - { label: Anglicky, name: en, widget: string, required: false }
+          - label: Výzva pod službami
+            name: cta
+            widget: object
+            fields:
+              - { label: Slovensky, name: sk, widget: text }
+              - { label: Anglicky, name: en, widget: text }
       - name: atelier
         label: Ateliér
         file: src/_data/pages/atelier.yml
@@ -277,6 +335,8 @@ collections:
         label: Zakladateľ (bio)
         file: "src/_data/pages/viktor-krkoska.yml"
         fields:
+          - { label: "Fotka (voliteľné)", name: portrait, widget: image, required: false, hint: "Zobrazí sa vedľa životopisu. Nechajte prázdne, ak fotku nechcete." }
+          - { label: "CV / portfólio na stiahnutie (PDF, voliteľné)", name: cv_pdf, widget: file, required: false, hint: "Ak nahráte PDF, na profile sa objaví tlačidlo „stiahnuť CV“." }
           - label: Životopis
             name: bio
             widget: object
@@ -300,10 +360,10 @@ collections:
                 fields:
                   - { label: Slovensky, name: sk, widget: string }
                   - { label: Anglicky, name: en, widget: string }
-          - label: Zručnosti
+          - label: Softvér a nástroje
             name: skills
             widget: list
-            summary: "{{name.sk}} — {{pct}}%"
+            summary: "{{name.sk}}"
             fields:
               - label: Názov
                 name: name
@@ -311,8 +371,7 @@ collections:
                 fields:
                   - { label: Slovensky, name: sk, widget: string }
                   - { label: Anglicky, name: en, widget: string }
-              - { label: "Percento (0–100)", name: pct, widget: number, valueType: int, min: 0, max: 100 }
-          - label: Fotografie (hobby)
+          - label: Fotografia — ukážky (zobrazujú sa pri službe foto/video)
             name: photos
             widget: list
             summary: "{{alt.sk}}"

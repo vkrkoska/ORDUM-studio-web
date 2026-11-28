@@ -5,8 +5,8 @@ document.documentElement.classList.add('js-enabled');
 // (page content is already localized server-side by Eleventy — this only covers JS-authored text)
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'sk';
 const STR = {
-  sk: { record1: ' záznam', record24: ' záznamy', record5: ' záznamov', close: 'Zavrieť', prevImg: 'Predchádzajúci obrázok', nextImg: 'Nasledujúci obrázok', viewer: 'Prehliadač obrázkov' },
-  en: { record1: ' entry', record24: ' entries', record5: ' entries', close: 'Close', prevImg: 'Previous image', nextImg: 'Next image', viewer: 'Image viewer' },
+  sk: { close: 'Zavrieť', prevImg: 'Predchádzajúci obrázok', nextImg: 'Nasledujúci obrázok', viewer: 'Prehliadač obrázkov' },
+  en: { close: 'Close', prevImg: 'Previous image', nextImg: 'Next image', viewer: 'Image viewer' },
 }[LANG];
 
 // measure the real header/footer height instead of guessing it in CSS — keeps the scroll
@@ -52,68 +52,21 @@ updateScrollIndicator();
 window.addEventListener('scroll', updateScrollIndicator, {passive:true});
 window.addEventListener('resize', updateScrollIndicator);
 
-// homepage only: "práce" only lights up in the nav once you've actually scrolled to that
+// homepage only: "služby" only lights up in the nav once you've actually scrolled to that
 // section — not while still looking at the hero
-const praceMarker = document.getElementById('prace');
-const navPrace = document.getElementById('navPrace');
-if(praceMarker && navPrace){
-  function updatePraceActive(){
+const sluzbyMarker = document.getElementById('sluzby');
+const navSluzby = document.getElementById('navSluzby');
+if(sluzbyMarker && navSluzby){
+  function updateSluzbyActive(){
     const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
-    navPrace.classList.toggle('active', praceMarker.getBoundingClientRect().top <= headerH + 1);
+    // the services section is the last block on the page, so it can never reach the very top —
+    // light the link once the section has moved into the upper half of the screen
+    navSluzby.classList.toggle('active', sluzbyMarker.getBoundingClientRect().top <= Math.max(headerH + 1, window.innerHeight * 0.5));
   }
-  updatePraceActive();
-  window.addEventListener('scroll', updatePraceActive, {passive:true});
-  window.addEventListener('resize', updatePraceActive);
+  updateSluzbyActive();
+  window.addEventListener('scroll', updateSluzbyActive, {passive:true});
+  window.addEventListener('resize', updateSluzbyActive);
 }
-
-// reveal on scroll
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:0.15});
-revealEls.forEach(el => io.observe(el));
-
-// skill bars — fill to their data-pct width once scrolled into view
-const skillFills = document.querySelectorAll('.skill-fill');
-if(skillFills.length){
-  const skillIo = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if(e.isIntersecting){
-        e.target.style.width = e.target.dataset.pct + '%';
-        skillIo.unobserve(e.target);
-      }
-    });
-  }, {threshold:0.3});
-  skillFills.forEach(el => skillIo.observe(el));
-}
-
-// filtering — works for any element with data-cat (the homepage project cards)
-const buttons = document.querySelectorAll('#filters button');
-const rows = document.querySelectorAll('[data-cat]');
-const rowcount = document.getElementById('rowcount');
-const emptyState = document.getElementById('emptyState');
-let activeFilter = 'all';
-
-function applyFilters(){
-  let visible = 0;
-  rows.forEach(row => {
-    const match = activeFilter === 'all' || row.dataset.cat === activeFilter;
-    row.classList.toggle('hidden', !match);
-    if(match) visible++;
-  });
-  rowcount.textContent = visible + (visible === 1 ? STR.record1 : (visible < 5 ? STR.record24 : STR.record5));
-  if(emptyState) emptyState.classList.toggle('show', visible === 0);
-}
-
-buttons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed', 'true');
-    activeFilter = btn.dataset.filter;
-    applyFilters();
-  });
-});
 
 // LIGHTBOX — every image link in a gallery/drawings/sketch/photo-grid section becomes one
 // browsable sequence per page, so a visitor can arrow through all of them without ever
@@ -206,4 +159,76 @@ if(lbLinks.length){
     lbTouchX = null;
     if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) lbShow(lbIndex + (dx < 0 ? 1 : -1));
   }, {passive:true});
+}
+
+
+// CONTACT FORM — validates in the page (accessible inline errors), posts to Netlify Forms with fetch,
+// shows a confirmation without reloading. Without JS the form still posts normally and Netlify
+// redirects to the thank-you page.
+const contactForm = document.getElementById('contactForm');
+if(contactForm){
+  const d = contactForm.dataset;
+  const statusEl = document.getElementById('f-status');
+  const submitBtn = document.getElementById('f-submit');
+  const successEl = document.getElementById('formSuccess');
+  const fields = [
+    { id: 'f-name',    check: (el) => el.value.trim() !== '',                       msg: d.errRequired },
+    { id: 'f-email',   check: (el) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()), msg: d.errEmail },
+    { id: 'f-type',    check: (el) => el.value !== '',                              msg: d.errType },
+    { id: 'f-message', check: (el) => el.value.trim() !== '',                       msg: d.errRequired },
+    { id: 'f-consent', check: (el) => el.checked,                                   msg: d.errConsent },
+  ];
+
+  function setError(id, msg){
+    const el = document.getElementById(id);
+    const err = document.getElementById(id + '-err');
+    if(msg){
+      el.setAttribute('aria-invalid', 'true');
+      err.textContent = msg; err.hidden = false;
+    } else {
+      el.removeAttribute('aria-invalid');
+      err.textContent = ''; err.hidden = true;
+    }
+  }
+  function validateField(f){
+    const el = document.getElementById(f.id);
+    const ok = f.check(el);
+    setError(f.id, ok ? '' : f.msg);
+    return ok;
+  }
+  // re-check a field as soon as the visitor corrects it
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
+      if(el.getAttribute('aria-invalid') === 'true') validateField(f);
+    });
+    el.addEventListener('blur', () => { if(el.value || el.checked) validateField(f); });
+  });
+
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = ''; statusEl.classList.remove('err');
+    const bad = fields.filter(f => !validateField(f));
+    if(bad.length){ document.getElementById(bad[0].id).focus(); return; }
+
+    submitBtn.disabled = true;
+    const label = submitBtn.textContent;
+    submitBtn.textContent = d.sending;
+    try {
+      const body = new URLSearchParams(new FormData(contactForm)).toString();
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, signal: ctrl.signal });
+      clearTimeout(timer);
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      contactForm.hidden = true;
+      successEl.hidden = false;
+      successEl.focus();
+    } catch(err){
+      statusEl.classList.add('err');
+      statusEl.textContent = d.errSend + ' ' + d.mail + '.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+    }
+  });
 }

@@ -2,8 +2,8 @@
   <nav class="wrap" aria-label="{{ "Hlavná navigácia" if lang == "sk" else "Main navigation" }}">
     <a href="{{ nav.home }}" class="wordmark">ORDUM</a>
     <div class="navlinks">
-        <a href="{{ nav.prace }}"{% if navActive == "prace" %} id="navPrace"{% elif navActive == "projekt" %} class="active" aria-current="page"{% endif %}>{{ t.prace }}</a>
-        <a href="{{ nav.atelier }}"{% if navActive == "atelier" %} class="active"{% endif %}>{{ t.atelier }}</a>
+        <a href="{{ nav.sluzby }}"{% if navActive == "sluzby" %} id="navSluzby"{% endif %}>{{ t.sluzby }}</a>
+        <a href="{{ nav.atelier }}"{% if navActive == "atelier" or navActive == "projekt" %} class="active"{% endif %}>{{ t.atelier }}</a>
         <a href="{{ nav.kontakt }}"{% if navActive == "kontakt" %} class="active"{% endif %}>{{ t.kontakt }}</a>
     </div>
     <div class="navmeta">
